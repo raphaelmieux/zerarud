@@ -191,6 +191,13 @@ const linha = (id, titulo, desc) => el('li', { className: id ? '' : 'so' }, id ?
 
 // ---------- prancheta: a tarefa da vez, sempre à mão
 const prancheta = $('#prancheta');
+const GRUPOS = {
+  Tarefa: { titulo: 'Tarefas', nota: 'O texto diz o que a pessoa recebeu.', proxima: 'Próxima tarefa', voce: 'Sua próxima é a', na: 'na' },
+  Desafio: { titulo: 'Desafios', nota: 'O texto conta a história, e você decide pelas regras.', proxima: 'Próximo desafio', voce: 'Seu próximo é o', na: 'no' },
+  'Correção': { titulo: 'Correções', nota: 'O uniforme já chega montado, mas com erros. Encontre e corrija todos.', proxima: 'Próxima correção', voce: 'Sua próxima é a', na: 'na' },
+};
+// Começou a mexer? Na correção, o uniforme já vem com peças, então compara com o jeito que chegou.
+const mexeu = () => { const c = jogo.tarefa.inicio; return c ? jogo.lenco !== c.lenco || JSON.stringify(jogo.postos) !== JSON.stringify(c.postos) : !!(naRoupa(jogo.postos) || jogo.lenco); };
 const naRoupa = (postos) => Object.values(postos).flat().length;
 function abrirPrancheta(abrir) {
   if (abrir === !prancheta.inert) return;
@@ -198,18 +205,18 @@ function abrirPrancheta(abrir) {
   if (abrir) escreverPrancheta(); else if (prancheta.contains(document.activeElement)) $('#b-tarefa').focus({ preventScroll: true });
 }
 function escreverPrancheta() {
-  const t = jogo.tarefa, x = texto(t), n = naRoupa(jogo.postos);
+  const t = jogo.tarefa, x = texto(t), n = naRoupa(jogo.postos), m = mexeu();
   $('#p-meta').textContent = `${t.grupo} ${t.n} de ${t.de}, camisa ${t.branca ? 'branca' : 'caqui'}`;
   $('#p-titulo').textContent = x.titulo; $('#p-texto').textContent = x.texto;
-  $('#p-conta').textContent = `${n} de ${t.itens} itens no uniforme${t.lenco ? `. Lenço: ${jogo.lenco ? 'escolhido' : 'falta escolher'}` : ''}. Bônus de tempo até ${relogio(meta(t))}.`;
-  $('#b-comecar').textContent = jogo.comecou ? 'Recolher' : n || jogo.tempo ? 'Continuar' : 'Começar'; $('#b-refazer').hidden = !n;
+  $('#p-conta').textContent = t.erros ? `Este uniforme chegou com ${t.erros} erros. Para tirar uma peça, arraste até a bandeja. Bônus de tempo até ${relogio(meta(t))}.` : `${n} de ${t.itens} itens no uniforme${t.lenco ? `. Lenço: ${jogo.lenco ? 'escolhido' : 'falta escolher'}` : ''}. Bônus de tempo até ${relogio(meta(t))}.`;
+  $('#b-comecar').textContent = jogo.comecou ? 'Recolher' : m || jogo.tempo ? 'Continuar' : 'Começar'; $('#b-refazer').hidden = !m;
 }
 // A primeira peça (ou o botão) põe o relógio para andar e recolhe a prancheta.
 function comecar() { if (!jogo || jogo.tutorial) return; jogo.comecou = true; abrirPrancheta(false); }
 function guardarPartida() {
   if (!jogo || jogo.tutorial || jogo.fim) return;
-  if (!naRoupa(jogo.postos) && salvo.partida?.id !== jogo.tarefa.id && !jogo.falhas && !jogo.lenco) return; // só abriu: não apaga a partida de outra tarefa
-  salvo.partida = naRoupa(jogo.postos) || jogo.lenco || jogo.falhas ? { id: jogo.tarefa.id, postos: jogo.postos, lenco: jogo.lenco, tempo: Math.floor(jogo.tempo), falhas: jogo.falhas } : null; avancou();
+  if (!mexeu() && salvo.partida?.id !== jogo.tarefa.id && !jogo.falhas) return; // só abriu: não apaga a partida de outra tarefa
+  salvo.partida = mexeu() || jogo.falhas ? { id: jogo.tarefa.id, postos: jogo.postos, lenco: jogo.lenco, tempo: Math.floor(jogo.tempo), falhas: jogo.falhas } : null; avancou();
   if (!prancheta.inert) escreverPrancheta();
 }
 function mudarLado(l) {
@@ -247,14 +254,15 @@ function listar() {
   $('#grade').replaceChildren(...TAREFAS.flatMap((t, i) => {
     const n = salvo.estrelas[t.id] || 0, x = texto(t), aberta = liberada(i); soma += n;
     const li = el('li', {}, el('button', { className: t.branca ? 'branca' : '', disabled: !aberta, onclick: () => jogar(t) },
-      el('b', { textContent: `${t.n}. ${x.titulo}` }), el('small', { textContent: aberta ? `Camisa ${t.branca ? 'branca' : 'caqui'}, ${t.itens} itens` : 'Conclua a anterior' }), aberta ? estrelas(n) : ''));
-    return t.n > 1 ? [li] : [t.grupo === 'Tarefa' ? secao('Tarefas', 'O texto diz o que a pessoa recebeu.') : secao('Desafios', 'O texto conta a história, e você decide pelas regras.'), li];
+      el('b', { textContent: `${t.n}. ${x.titulo}` }), el('small', { textContent: aberta ? `Camisa ${t.branca ? 'branca' : 'caqui'}, ${t.erros ? `${t.erros} erros` : `${t.itens} itens`}` : 'Conclua a anterior' }), aberta ? estrelas(n) : ''));
+    return t.n > 1 ? [li] : [secao(GRUPOS[t.grupo].titulo, GRUPOS[t.grupo].nota), li];
   }));
   $('#total').textContent = `${soma} de ${TAREFAS.length * 3} estrelas`;
 }
 function jogar(tarefa, doZero) {
   arrasto = null; marcado = null; fechar();
   jogo = { tarefa, postos: vazio(), onde: {}, errados: new Set(), lenco: null, tempo: 0, falhas: 0, fim: false, tutorial: tarefa === TUTORIAL, comecou: false };
+  if (tarefa.inicio) Object.assign(jogo, { postos: reabrir(tarefa.inicio.postos), lenco: tarefa.inicio.lenco });
   const p = salvo.partida;
   if (p?.id === tarefa.id && !doZero) Object.assign(jogo, { postos: reabrir(p.postos), lenco: tarefa.lenco && Object.hasOwn(LENCOS, p.lenco || '') ? p.lenco : null, tempo: Math.max(0, Number(p.tempo) || 0), falhas: Math.max(0, Number(p.falhas) || 0) });
   corpo.classList.toggle('no-tutorial', jogo.tutorial);
@@ -292,10 +300,10 @@ function inspecao() {
   const p = pontuar(t, jogo.falhas, jogo.tempo);
   salvo.estrelas[t.id] = Math.max(salvo.estrelas[t.id] || 0, p.estrelas); salvo.pontos[t.id] = Math.max(salvo.pontos[t.id] || 0, p.total); salvo.partida = null; avancou(300);
   const dl = el('dl'); const par = (a, b, c = '') => dl.append(el('dt', { textContent: a, className: c }), el('dd', { textContent: b, className: c }));
-  par(`Uniforme completo (${t.itens} itens)`, p.base); par('Aprovado na primeira inspeção', p.primeira); par('Bônus de tempo', p.tempo); if (p.desconto) par('Inspeções com erro', -p.desconto); par('Total', p.total, 'soma');
+  par(t.erros ? `Uniforme corrigido (${t.erros} erros)` : `Uniforme completo (${t.itens} itens)`, p.base); par('Aprovado na primeira inspeção', p.primeira); par('Bônus de tempo', p.tempo); if (p.desconto) par('Inspeções com erro', -p.desconto); par('Total', p.total, 'soma');
   const seg = proxima(t.grupo), acabou = !seg;
   setTimeout(() => cartao([el('h2', { textContent: acabou ? 'Você zerou o RUD!' : 'Uniforme aprovado!' }), estrelas(p.estrelas), dl],
-    [acabou ? ['Ver tarefas', () => tela('lista')] : [seg.grupo === 'Tarefa' ? 'Próxima tarefa' : 'Próximo desafio', () => jogar(seg)], ['Jogar de novo', () => jogar(t)], ...(acabou ? [] : [['Tarefas', () => tela('lista')]])]), 700);
+    [acabou ? ['Ver tarefas', () => tela('lista')] : [GRUPOS[seg.grupo].proxima, () => jogar(seg)], ['Jogar de novo', () => jogar(t)], ...(acabou ? [] : [['Tarefas', () => tela('lista')]])]), 700);
 }
 
 // ---------- tutorial
@@ -432,9 +440,9 @@ $('#b-desligar').onclick = () => Nuvem.desligar();
 // ---------- início: quem volta continua de onde parou
 function receberJogador() {
   const p = emAndamento(), t = p || proxima(), soma = Object.values(salvo.estrelas).reduce((a, b) => a + b, 0), feitas = TAREFAS.filter((x) => salvo.estrelas[x.id]).length, novo = !feitas && !p;
-  const nome = t && `${t.grupo.toLowerCase()} ${t.n}: ${texto(t).titulo}`, tar = t?.grupo === 'Tarefa';
+  const nome = t && `${t.grupo.toLowerCase()} ${t.n}: ${texto(t).titulo}`, g = t && GRUPOS[t.grupo];
   $('#i-ola').textContent = novo ? 'Monte o uniforme de gala. Cada item no seu lugar.' : !t ? 'Você zerou o RUD! Volte às tarefas para buscar as estrelas que faltam.'
-    : p ? `Você parou ${tar ? 'na' : 'no'} ${nome}. ${naRoupa(reabrir(salvo.partida.postos))} de ${t.itens} itens no uniforme.` : `${tar ? 'Sua próxima é a' : 'Seu próximo é o'} ${nome}.`;
+    : p ? `Você parou ${g.na} ${nome}.${t.erros ? '' : ` ${naRoupa(reabrir(salvo.partida.postos))} de ${t.itens} itens no uniforme.`}` : `${g.voce} ${nome}.`;
   $('#b-jogar').textContent = novo ? 'Jogar' : t ? 'Continuar' : 'Ver tarefas';
   $('#i-marca').hidden = novo; $('#i-marca i').style.setProperty('--p', `${feitas / TAREFAS.length * 100}%`); $('#i-marca span').textContent = `${feitas} de ${TAREFAS.length} uniformes, ${soma} estrelas`;
   pintarNuvem();

@@ -103,9 +103,10 @@ export function inspecionar(tarefa, postos, lenco) {
   return { ok: !erros.length && !faltam.length && !erroLenco, erros, faltam, erroLenco };
 }
 
-export const meta = (tarefa) => 15 + 6 * tarefa.itens;
+// Na correção contam os erros a achar, não os itens que já vieram no uniforme.
+export const meta = (tarefa) => tarefa.erros ? 20 + 12 * tarefa.erros + tarefa.itens : 15 + 6 * tarefa.itens;
 export function pontuar(tarefa, falhas, segundos) {
-  const base = tarefa.itens * 100, primeira = falhas ? 0 : 500, tempo = Math.max(0, meta(tarefa) - Math.floor(segundos)) * 10;
+  const base = tarefa.erros ? tarefa.erros * 300 : tarefa.itens * 100, primeira = falhas ? 0 : 500, tempo = Math.max(0, meta(tarefa) - Math.floor(segundos)) * 10;
   const desconto = Math.min(base / 2, falhas * 100);
   return { base, primeira, tempo, desconto, total: base + primeira + tempo - desconto, estrelas: 1 + !falhas + (segundos <= meta(tarefa)) };
 }

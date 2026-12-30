@@ -8,12 +8,13 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 
 ## Como o jogo funciona
 
-- São 29 tarefas, em que o texto diz o que a pessoa recebeu, e 24 desafios, em que o texto conta a história e o jogador decide pelas regras. Os dois grupos vão em ordem de número de itens, e concluir um uniforme libera o seguinte do grupo.
+- São 29 tarefas, em que o texto diz o que a pessoa recebeu; 24 desafios, em que o texto conta a história e o jogador decide pelas regras; e 12 correções, em que o uniforme já chega montado com erros. Cada grupo tem a sua ordem, do mais fácil ao mais difícil, e concluir um uniforme libera o seguinte do grupo.
+- Os erros de cada correção ficam em `CORRECOES`, em `js/gabarito.js`.
 - O tutorial termina com as regras do uniforme e quatro casos sobre a barreta de excelência. As regras também abrem pela prancheta e pela tela inicial.
 - A peça encaixa em qualquer lugar que aceite aquele tipo de peça, mesmo que seja o errado. Só a Inspeção diz se está certo.
 - Na primeira inspeção com erro, o jogo diz em que região falta item. A partir da segunda, diz qual item falta.
 - Estrelas: uma por completar, uma por passar na primeira inspeção, uma por terminar no tempo do bônus.
-- Pontos: 100 por item, 500 pela primeira inspeção, 10 por segundo que sobrar no bônus, menos 100 por inspeção com erro (até metade dos pontos dos itens).
+- Pontos: 100 por item (nas correções, 300 por erro), 500 pela primeira inspeção, 10 por segundo que sobrar no bônus, menos 100 por inspeção com erro (até metade dos pontos dos itens).
 - A tarefa fica em uma prancheta, que recolhe para o lado e abre a qualquer momento. Dá para escolher o lado.
 - Quem sai no meio de uma tarefa continua de onde parou.
 - O progresso fica no aparelho. Quem quiser liga o salvamento no Google Drive, que junta o progresso de vários aparelhos.

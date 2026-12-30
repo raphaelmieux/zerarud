@@ -9,9 +9,9 @@ const textos = lerTarefas(readFileSync(new URL('../conteudo/tarefas.txt', import
 const resolver = (t) => { const p = vazio(); for (const [l, ids] of Object.entries(t.certo)) ids.forEach((id) => assert.ok(colocar(p, id, l))); return p; };
 const perto = (a, b, m) => assert.ok(Math.abs(a - b) <= 1.6, `${m}: ${a} e ${b}`);
 
-test('29 tarefas e 24 desafios, em ordem de itens, todos com texto e artes', () => {
-  assert.equal(TAREFAS.filter((t) => t.grupo === 'Tarefa').length, 29); assert.equal(TAREFAS.filter((t) => t.grupo === 'Desafio').length, 24);
-  TAREFAS.forEach((t, i) => { if (i && t.grupo === TAREFAS[i - 1].grupo) assert.ok(t.itens >= TAREFAS[i - 1].itens); assert.ok(textos[t.id]?.titulo && textos[t.id]?.texto, t.id); });
+test('29 tarefas, 24 desafios e 12 correções, em ordem, todos com texto e artes', () => {
+  assert.equal(TAREFAS.filter((t) => t.grupo === 'Tarefa').length, 29); assert.equal(TAREFAS.filter((t) => t.grupo === 'Desafio').length, 24); assert.equal(TAREFAS.filter((t) => t.grupo === 'Correção').length, 12);
+  TAREFAS.forEach((t, i) => { if (i && t.grupo === TAREFAS[i - 1].grupo) assert.ok(t.erros ? t.erros >= TAREFAS[i - 1].erros : t.itens >= TAREFAS[i - 1].itens); assert.ok(textos[t.id]?.titulo && textos[t.id]?.texto, t.id); });
   assert.deepEqual(Object.keys(textos).sort(), TAREFAS.map((t) => t.id).sort());
   for (const it of Object.values(ITENS)) assert.ok(existsSync(new URL('../' + it.img, import.meta.url)), it.img);
 });
@@ -77,4 +77,14 @@ test('reabrir devolve a partida igual e ignora dados estranhos', async () => {
   assert.deepEqual(reabrir(certo), certo);
   assert.deepEqual(reabrir({ nome: ['d1', 'xx', '__proto__'], outro: ['d1'], classes: 'pin1' }), vazio());
   assert.deepEqual(reabrir(null), vazio());
+});
+
+test('toda correção chega errada, com cada erro contando, e abre igual ao que foi definido', async () => {
+  const { reabrir } = await import('../js/motor.js');
+  for (const t of TAREFAS.filter((t) => t.erros)) {
+    const p = reabrir(t.inicio.postos), r = inspecionar(t, p, t.inicio.lenco);
+    assert.deepEqual(p, t.inicio.postos, t.id); assert.ok(!r.ok, t.id);
+    assert.ok(r.erros.length + r.faltam.length + !!r.erroLenco >= t.erros, t.id);
+    for (const [l, ids] of Object.entries(p)) { if (!LUGARES[l].lista) assert.ok(ids.length <= 1, t.id + l); assert.ok(ids.length <= (LUGARES[l].lista || 1), t.id + l); }
+  }
 });

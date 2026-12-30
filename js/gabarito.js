@@ -149,9 +149,39 @@ const DESAFIOS = ordenar({
   'branco master novo': branca(20, 4, ate(6), ate(6), 'caqui', 2),
   'branco avancado negativo': branca(27, 11, ate(6), ate(6), null, 3),
 });
-BASICAS.forEach((t, i) => Object.assign(t, { grupo: 'Tarefa', n: i + 1, de: BASICAS.length }));
-DESAFIOS.forEach((t, i) => Object.assign(t, { grupo: 'Desafio', n: i + 1, de: DESAFIOS.length }));
-export const TAREFAS = [...BASICAS, ...DESAFIOS];
+// Correções: o uniforme já chega montado, com estes erros. Cada linha da lista é um erro:
+// tirar (falta a peça), por (sobra a peça), trocar (certa por errada), mudar (lugar errado), inverter (duas peças) e lenco.
+function estragar(t, erros) {
+  const p = Object.fromEntries(Object.keys(LUGARES).map((l) => [l, [...(t.certo[l] || [])]])); let lenco = t.lenco;
+  const onde = (id) => { const l = Object.keys(p).find((k) => p[k].includes(id)); return [l, p[l].indexOf(id)]; };
+  for (const [tipo, x, y] of erros) {
+    if (tipo === 'lenco') { lenco = x; continue; }
+    if (tipo === 'por') { p[y].push(x); continue; }
+    const [l, i] = onde(x);
+    if (tipo === 'tirar') p[l].splice(i, 1);
+    if (tipo === 'trocar') p[l][i] = y;
+    if (tipo === 'mudar') { p[l].splice(i, 1); p[y].push(x); }
+    if (tipo === 'inverter') { const [m, j] = onde(y); p[l][i] = y; p[m][j] = x; }
+  }
+  return { ...t, erros: erros.length, inicio: { postos: p, lenco } };
+}
+const CORRECOES = Object.entries({
+  'corrigir camisa trocada': [caqui(10, [1], [1]), [['trocar', 'nomeC', 'nomeB'], ['trocar', 'globoC', 'globoB']]],
+  'corrigir antes da hora': [caqui(11, [1, 2], [1]), [['por', 'exc', 'barTopo'], ['trocar', 'divC1', 'divC2']]],
+  'corrigir primeira branca': [branca(16, 0, [], [], null, 0, false), [['por', 'batismo', 'batismo'], ['por', 'tempo', 'dBase']]],
+  'corrigir divisa comprida': [caqui(12, [1, 2, 3], [1, 3]), [['trocar', 'divC1', 'divC3'], ['inverter', 'bar1', 'bar3'], ['tirar', 'pin2']]],
+  'corrigir comecou aos 12': [caqui(13, [3, 4], [3, 4], 'caqui'), [['mudar', 'exc', 'barretas'], ['por', 'divC4', 'eBase'], ['por', 'pin1', 'classes']]],
+  'corrigir mudou de camisa': [branca(17, 1, [1, 2], [1, 2], 'caqui'), [['tirar', 'exc'], ['tirar', 'cargo'], ['por', 'tempo', 'dBase']]],
+  'corrigir mangas trocadas': [caqui(14, ate(5), ate(4), 'caqui'), [['inverter', 'clube', 'campo'], ['inverter', 'd1', 'globoC'], ['trocar', 'divC4', 'divC5'], ['por', 'cargo', 'dCargo']]],
+  'corrigir nao recebeu': [branca(22, 6, ate(4), ate(3)), [['por', 'exc', 'barTopo'], ['trocar', 'nomeB', 'nomeC'], ['tirar', 'tempo'], ['inverter', 'pin1', 'pin4']]],
+  'corrigir lider novo': [branca(19, 3, ate(6), [], null, 1), [['lenco', 'desbravador'], ['por', 'divL', 'eBase'], ['tirar', 'pinL'], ['inverter', 'tempo', 'globoB']]],
+  'corrigir lider com falhas': [branca(20, 4, ate(6), [1, 2, 4, 5], null, 1), [['trocar', 'divB2', 'divB5'], ['por', 'bar3', 'barretas'], ['lenco', 'desbravador'], ['inverter', 'nomeB', 'cargo']]],
+  'corrigir master': [branca(25, 9, ate(6), ate(6), 'branca', 2), [['trocar', 'globoLM', 'globoLMA'], ['por', 'pinLMA', 'lideres'], ['tirar', 'exc'], ['trocar', 'divL', 'divB6'], ['inverter', 'bar2', 'bar5']]],
+  'corrigir master avancado': [branca(30, 12, ate(6), ate(6), null, 3), [['trocar', 'globoLMA', 'globoB'], ['tirar', 'pinLM'], ['por', 'exc', 'barTopo'], ['lenco', 'desbravador'], ['inverter', 'pin3', 'pin4'], ['tirar', 'batismo']]],
+}).map(([id, [f, erros]]) => estragar(montar(id, f), erros)).sort((a, b) => a.erros - b.erros || a.itens - b.itens);
+
+for (const [grupo, lista] of [['Tarefa', BASICAS], ['Desafio', DESAFIOS], ['Correção', CORRECOES]]) lista.forEach((t, i) => Object.assign(t, { grupo, n: i + 1, de: lista.length }));
+export const TAREFAS = [...BASICAS, ...DESAFIOS, ...CORRECOES];
 
 export const TUTORIAL = {
   id: 'tutorial', branca: false, lenco: null, itens: 3, bandeja: ['d1', 'batismo', 'nomeC', 'nomeB'],

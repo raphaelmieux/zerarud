@@ -218,3 +218,54 @@ texto: Líder Máster investido de 20 anos, batizado, que usa a camisa branca h�
 [branco avancado negativo]
 título: Máster Avançado
 texto: Líder Máster Avançado investida de 27 anos, batizada, que usa a camisa branca há 11 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+# ---------- CORREÇÕES
+# O uniforme já chega montado, com erros. O texto diz quem é a pessoa, e o jogador arruma.
+
+[corrigir camisa trocada]
+título: Pegou da pessoa errada
+texto: Desbravadora de 10 anos, batizada. Concluiu Amigo e Amigo da Natureza. Na pressa, usou peças de alguém da camisa branca.
+
+[corrigir antes da hora]
+título: Antes da hora
+texto: Desbravador de 11 anos, batizado. Concluiu Amigo com a avançada aos 10. Aos 11 fez Companheiro, mas a avançada dessa classe ainda não terminou.
+
+[corrigir primeira branca]
+título: Estreia apressada
+texto: Jovem de 16 anos, não batizada, que veste a camisa branca pela primeira vez. Ainda não tem nenhuma classe.
+
+[corrigir divisa comprida]
+título: Divisa comprida
+texto: Desbravadora de 12 anos, batizada. Tem as regulares de Amigo, Companheiro e Pesquisador. Das avançadas, concluiu Amigo da Natureza e Pesquisador de Campo e Bosque.
+
+[corrigir comecou aos 12]
+título: Classe que não fez
+texto: Desbravador de 13 anos, batizado. Entrou no clube aos 12 e fez Pesquisador com a avançada. Aos 13, fez Pioneiro, também com a avançada. Não tem outras classes.
+
+[corrigir mudou de camisa]
+título: Mudou de camisa
+texto: Jovem de 17 anos, batizado, que usa a camisa branca há 1 ano. Aos 10 fez Amigo e aos 11 fez Companheiro, cada uma com a sua avançada, e recebeu a excelência. Não tem outras classes.
+
+[corrigir mangas trocadas]
+título: Mangas trocadas
+texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista, cada uma com a avançada no mesmo ano. Só a avançada de Excursionista ainda não terminou.
+
+[corrigir nao recebeu]
+título: Não era para tanto
+texto: Batizada, de 22 anos, usa a camisa branca há 6 anos seguidos. Tem as regulares de Amigo a Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[corrigir lider novo]
+título: Líder na dúvida
+texto: Líder investido de 19 anos, batizado, que usa a camisa branca há 3 anos. Tem todas as classes regulares e nenhuma avançada.
+
+[corrigir lider com falhas]
+título: Líder com pressa
+texto: Líder investida de 20 anos, batizada, que usa a camisa branca há 4 anos. Tem todas as regulares. Das avançadas, faltam Pesquisador de Campo e Bosque e Guia de Exploração. Não recebeu excelência na camisa caqui.
+
+[corrigir master]
+título: Um nível acima
+texto: Líder Máster investido de 25 anos, batizado, que usa a camisa branca há 9 anos seguidos. Tem todas as regulares e avançadas. Ainda não é Máster Avançado. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir master avancado]
+título: Bagunça geral
+texto: Líder Máster Avançado investida de 30 anos, batizada, que usa a camisa branca há 12 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
