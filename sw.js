@@ -1,6 +1,6 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
 // Entrega a cópia guardada na hora e busca a versão nova para a próxima visita.
-const CACHE = 'zerarud-v8';
+const CACHE = 'zerarud-v9';
 const seis = (p) => [1, 2, 3, 4, 5, 6].map((i) => p + i);
 const PECAS = ['feltro', 'sarja', 'camisa-caqui', 'camisa-branca', 'lenco-desbravador', 'lenco-lider', 'emblema-d1', 'emblema-campo', 'tarja-clube', 'tarja-cargo',
   'tarja-nome-caqui', 'tarja-nome-branca', 'tempo-servico', 'globo-caqui', 'globo-branco', 'globo-master', 'globo-master-avancado', 'pin-batismo', 'pin-lider', 'pin-master',

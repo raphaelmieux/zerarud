@@ -139,7 +139,7 @@ def pin(rgba, u, metal=OURO, metais=(), aro=1.9, filete=.55, brilho=1.):
 
 
 PANO, VIES = (240, 200, 0), {'lenco-lider': (229, 39, 19), 'lenco-desbravador': (240, 200, 0)}
-ALTURA_LENCO = 800                                  # o resto fica atrás da bandeja
+ALTURA_LENCO = 1363.68                              # inteiro: as pontas aparecem quando ele desce
 
 
 def pano(m, v, u, semente, cor_pano, cor_vies, vinco=0):

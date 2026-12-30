@@ -245,7 +245,6 @@ function tela(nome) {
 function entrarEmJogo(antes) {
   if (antes !== 'jogo') { if (antes) sair('#' + antes, '0 -100%', 800); entrar('#lado-e', '-150% 0', 250); entrar('#lado-d', '150% 0', 250); }
   for (const p of ['#bandeja', '#feltro', '#pano', '#itens']) entrar(p, '0 520px', 60, 1100, false);
-  for (const id in lencoEl) if (!lencoEl[id].classList.contains('fora')) entrar(lencoEl[id], '0 -800px', 380, 1100, false);
 }
 function vestir(branca) { corpo.classList.toggle('branco', branca); const f = `img/pecas/camisa-${branca ? 'branca' : 'caqui'}.webp`; if ($('#fundo').getAttribute('src') !== f) { $('#fundo').src = f; entrar('#fundo', '0 60px', 0, 900); } }
 function listar() {
@@ -270,6 +269,7 @@ function jogar(tarefa, doZero) {
   $('#relogio').textContent = relogio(jogo.tempo);
   // as peças já nascem no lugar e sobem junto com a bandeja
   palco.classList.add('parado'); desenhar(); void palco.offsetWidth; palco.classList.remove('parado');
+  for (const id in lencoEl) if (!lencoEl[id].classList.contains('fora')) entrar(lencoEl[id], '0 -1380px', 380, 1200, false);
   if (!jogo.tutorial) { escreverPrancheta(); abrirPrancheta(true); entrar(prancheta, `${salvo.lado === 'd' ? 130 : -130}% 0`, 350, 900, false); }
 }
 const emAndamento = () => TAREFAS.find((t, i) => t.id === salvo.partida?.id && liberada(i));
