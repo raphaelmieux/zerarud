@@ -1,11 +1,11 @@
-// Efeitos em trompete e as trilhas de fanfarra, em laço.
+// Efeitos em bateria e trompete e as trilhas de fanfarra, em laço.
 let ctx, mudo = false, volEfeitos = 1;
 const audio = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); return ctx; };
 // v: de 0 (sem som) a 10; 5 é o normal. A curva acompanha o ouvido.
 const curva = (v) => (v / 5) ** 1.32;
 
 // ---------- efeitos: os arquivos de audio/efeitos/, baixados logo e preparados no primeiro toque
-const EFEITOS = ['pega', 'encaixa', 'volta', 'papel', 'errado', 'certo'], ALTURA_EFEITOS = { pega: .5 }; // os outros ficam em .8
+const EFEITOS = ['pega', 'encaixa', 'volta', 'papel', 'errado', 'certo'], ALTURA_EFEITOS = .8;
 const baixar = (n) => fetch(`audio/efeitos/${n}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
 const arquivos = Object.fromEntries(EFEITOS.map((n) => [n, baixar(n)])), prontos = {}, preparo = {};
 let saida;
@@ -20,7 +20,7 @@ function soar(n) {
     saida = ctx.createDynamicsCompressor(); Object.assign(saida.threshold, { value: -3 }); saida.ratio.value = 20; saida.attack.value = .001; saida.connect(ctx.destination);
   }
   const f = ctx.createBufferSource(), g = ctx.createGain();
-  f.buffer = prontos[n]; g.gain.value = (ALTURA_EFEITOS[n] || .8) * volEfeitos; f.connect(g).connect(saida); f.start();
+  f.buffer = prontos[n]; g.gain.value = ALTURA_EFEITOS * volEfeitos; f.connect(g).connect(saida); f.start();
 }
 export function tocar(nome) {
   if (mudo || !volEfeitos) return;

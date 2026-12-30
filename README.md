@@ -42,7 +42,7 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 - `ferramentas/favicon.py`: gera o favicon, só com o E do logo. `ferramentas/capa.html` é a imagem que acompanha o link (fotografada em 1200 x 630 para `icons/capa.jpg`)
 - `ferramentas/camisa.py`: gera as mangas e os bolsos, como peças costuradas sobre a camisa
 - `ferramentas/arte.py`: gera `img/pecas/` a partir dos SVGs, incluindo os lenços. `ferramentas/logo.py` monta o logo, com letras na fonte Inter (SIL OFL)
-- `audio/`: três marchas originais geradas com o ElevenLabs Music, e, em `efeitos/`, os seis efeitos em trompete, gerados com o ElevenLabs Sound Effects
+- `audio/`: três marchas originais geradas com o ElevenLabs Music, e, em `efeitos/`, os seis efeitos (bateria ao mexer nas peças e na prancheta, trompete no aprovado e no erro), gerados com o ElevenLabs Sound Effects
 - `sw.js`: cópia para funcionar sem internet. Ao criar arquivo novo, inclua na lista e aumente o número em `CACHE`.
 
 ## Testar
