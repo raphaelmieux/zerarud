@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 480">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0c3526;
+      }
+
+      .cls-2 {
+        fill: #42210b;
+      }
+
+      .cls-3 {
+        fill: #754c24;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <g>
+      <rect class="cls-2" width="1780" height="480"/>
+      <rect class="cls-3" x="5.5" y="6.19" width="1769" height="473.81"/>
+      <rect class="cls-1" x="11" y="11" width="1758" height="469"/>
+      <rect class="cls-2" x="16.5" y="16.5" width="1747" height="463.5"/>
+      <rect class="cls-3" x="22" y="22" width="1736" height="458"/>
+      <rect class="cls-2" x="27.5" y="27.5" width="1725" height="452.5"/>
+      <rect class="cls-1" x="33" y="33" width="1714" height="447"/>
+      <rect class="cls-2" x="1757.41" width="22.59" height="22.59"/>
+      <rect class="cls-3" x="1762.91" y="5.5" width="11.59" height="11.59" transform="translate(1757.4144 1779.9996) rotate(-90)"/>
+      <rect class="cls-2" width="22.59" height="22.59"/>
+      <rect class="cls-3" x="5.5" y="5.5" width="11.59" height="11.59" transform="translate(0 22.59) rotate(-90)"/>
+    </g>
+  </g>
+</svg>

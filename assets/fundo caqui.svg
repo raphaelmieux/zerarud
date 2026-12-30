@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2020 1180">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #bf956f;
+      }
+
+      .cls-2 {
+        fill: #b78e6c;
+      }
+
+      .cls-3 {
+        fill: #b58c6d;
+      }
+
+      .cls-4 {
+        fill: #cda176;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <rect class="cls-4" width="2020" height="1180"/>
+    <path class="cls-1" d="M266,98.7h36.83c75.99,0,137.68,61.7,137.68,137.69v574.25H128.32V236.39C128.32,160.4,190.01,98.7,266,98.7Z"/>
+    <path class="cls-1" d="M1717.17,98.7h36.83c75.99,0,137.68,61.7,137.68,137.69v574.25h-312.19V236.39C1579.49,160.4,1641.18,98.7,1717.17,98.7Z"/>
+    <path class="cls-1" d="M1511.41,683.37h-277.23l-39.8-39.8v-339.2h356.83v339.2L1511.41,683.37Z"/>
+    <rect class="cls-2" x="1194.38" y="304.37" width="356.83" height="131.46"/>
+    <rect class="cls-3" x="1321.71" y="435.84" width="102.16" height="247.53"/>
+    <path class="cls-1" d="M785.82,683.37h-277.23l-39.8-39.8v-339.2h356.83v339.2L785.82,683.37Z"/>
+    <rect class="cls-2" x="468.79" y="304.37" width="356.83" height="131.46"/>
+    <rect class="cls-3" x="596.13" y="435.84" width="102.16" height="247.53"/>
+  </g>
+</svg>
