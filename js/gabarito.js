@@ -7,10 +7,11 @@ const CLASSES = ['Amigo', 'Companheiro', 'Pesquisador', 'Pioneiro', 'Excursionis
 const AVANCADAS = ['Amigo da Natureza', 'Companheiro de Excursionismo', 'Pesquisador de Campo e Bosque',
   'Pioneiro de Novas Fronteiras', 'Excursionista na Mata', 'Guia de Exploração'];
 
+// As artes de img/pecas/ têm 8 unidades de sobra em cada lado, para a sombra (o CSS desconta).
 // Cada item: arte, tamanho, tipo (decide em quais lugares ele encaixa) e posição na bandeja.
 // "b" é a posição na bandeja do computador; "c" é [x, y, escala] na bandeja do celular, mais espalhada.
 export const ITENS = {};
-const item = (id, img, w, h, tipo, nome, b, c) => { ITENS[id] = { id, img: `img/${img}.svg`, w, h, tipo, nome, b, c }; };
+const item = (id, img, w, h, tipo, nome, b, c) => { ITENS[id] = { id, img: `img/pecas/${img}.webp`, w, h, tipo, nome, b, c }; };
 
 item('d1', 'emblema-d1', 223.9, 232.2, 'manga', 'Emblema D1', [170.5, 750.5], [165, 746, .74]);
 item('campo', 'emblema-campo', 254.3, 156.3, 'manga', 'Emblema do campo', [462.5, 750.5], [342, 746, .92]);
@@ -62,8 +63,8 @@ export const LUGARES = {
 
 // Lenços: "solto" é a posição na tela inicial branca, quando o jogador ainda vai escolher.
 export const LENCOS = {
-  desbravador: { img: 'img/lenco-desbravador.svg', x: 649.8, solto: 726.6, y: -32.2, nome: 'Lenço de desbravador' },
-  lider: { img: 'img/lenco-lider.svg', x: 644.4, solto: 553, y: -31.5, nome: 'Lenço de Líder' },
+  desbravador: { img: 'img/pecas/lenco-desbravador.webp', x: 649.8, solto: 726.6, y: -32.2, nome: 'Lenço de desbravador' },
+  lider: { img: 'img/pecas/lenco-lider.webp', x: 644.4, solto: 553, y: -31.5, nome: 'Lenço de Líder' },
 };
 
 // [tela, camisa, classes regulares, classes avançadas, barreta de excelência, nível de liderança]

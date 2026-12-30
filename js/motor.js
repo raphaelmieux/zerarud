@@ -114,3 +114,16 @@ export function lerTarefas(txt) {
   }
   return r;
 }
+
+// Junta o progresso de dois aparelhos: fica o melhor de cada tarefa e a partida mais recente.
+export function juntar(a, b) {
+  const maior = (x = {}, y = {}) => { const r = { ...x }; for (const k in y) if (Number.isFinite(y[k])) r[k] = Math.max(r[k] || 0, y[k]); return r; };
+  const novo = (b.mod || 0) > (a.mod || 0) ? b : a;
+  return { estrelas: maior(a.estrelas, b.estrelas), pontos: maior(a.pontos, b.pontos), tutorial: !!(a.tutorial || b.tutorial), partida: novo.partida || null, mod: Math.max(a.mod || 0, b.mod || 0) };
+}
+// Reabre uma partida guardada, aceitando só itens e lugares que existem.
+export function reabrir(guardados) {
+  const postos = vazio();
+  for (const l in postos) for (const id of Array.isArray(guardados?.[l]) ? guardados[l] : []) if (Object.hasOwn(ITENS, id) && LUGARES[l].aceita.includes(ITENS[id].tipo)) colocar(postos, id, l);
+  return postos;
+}

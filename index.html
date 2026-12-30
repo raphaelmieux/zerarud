@@ -5,6 +5,7 @@
 <title>Zera RUD</title>
 <meta name="description" content="Jogo para Desbravadores: monte o uniforme de gala colocando cada emblema, pin e barreta no lugar certo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" href="img/logo.webp" as="image">
 <meta name="theme-color" content="#cda176">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,18 +21,17 @@
 </head>
 <body class="caqui">
 <div id="palco" aria-hidden="false">
-  <img id="fundo" class="arte" alt="" src="img/fundo-caqui.svg">
+  <img id="fundo" class="arte" alt="" src="img/fundo-caqui.svg"><div id="sarja"></div>
   <div id="lencos"></div>
   <div id="lugares"></div>
-  <img id="bandeja" class="arte" alt="" src="img/bandeja.svg"><div id="feltro"></div>
+  <img id="bandeja" class="arte" alt="" src="img/bandeja.svg"><div id="feltro"></div><div id="pano"></div>
   <div id="itens"></div>
-  <p id="faixa"></p>
   <div id="mao" hidden><svg viewBox="0 0 60 74"><path fill="#fff" d="M18 6a6 6 0 0 1 12 0v24l3-1a5 5 0 0 1 7 3l1 0a5 5 0 0 1 7 4 5 5 0 0 1 7 5v13c0 12-8 20-20 20h-4c-7 0-12-3-16-9L3 47c-3-5 3-10 8-6l7 6z"/><path fill="#cfd6d2" d="M55 41v13c0 12-8 20-20 20h-4c-4 0-7-1-10-3 18 3 28-6 28-20V37a5 5 0 0 1 6 4z"/></svg></div>
 </div>
 
 <div id="lado-e" class="lado">
   <button id="b-sair" class="bt"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg>Sair</button>
-  <button id="b-tarefa" class="bt"><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zm3 4v2h8V6zm0 5v2h8v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg>Tarefa</button>
+  <button id="b-tarefa" class="bt" aria-controls="prancheta" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 4h4V2h8v2h4v18H4zm3 5v2h10V9zm0 4v2h10v-2zm0 4v2h6v-2z" fill-rule="evenodd"/></svg>Tarefa</button>
   <div id="relogio" class="placa" role="timer">0:00</div>
 </div>
 <div id="lado-d" class="lado">
@@ -39,23 +39,38 @@
   <button class="bt b-som"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="onda" d="M16 8c3 2 3 6 0 8v-3c1-1 1-1 0-2zm2-4c6 4 6 12 0 16v-3c4-3 4-7 0-10z"/></svg>Som</button>
   <button id="b-inspecao" class="bt forte"><svg viewBox="0 0 24 24"><path d="m3 12 4-4 4 4 8-8 3 4-11 12z"/></svg>Inspeção</button>
 </div>
+<aside id="prancheta" aria-label="Prancheta com a tarefa" inert>
+  <div class="clipe" aria-hidden="true"></div>
+  <div class="papel"><p class="meta" id="p-meta"></p><h2 id="p-titulo"></h2><p id="p-texto"></p><p class="conta" id="p-conta"></p></div>
+  <div class="pe"><button id="b-comecar" class="grande">Começar</button><button id="b-refazer" class="grande dois">Recomeçar</button><button id="b-lado" class="bt" aria-label="Mudar a prancheta de lado"><svg viewBox="0 0 24 24"><path d="M8 5v4h8V5l6 7-6 7v-4H8v4l-6-7z"/></svg></button></div>
+</aside>
 <p id="aviso" role="status" aria-live="polite"></p>
 
 <main id="inicio" class="tela">
-  <h1><img src="img/logo.svg" alt="Zera RUD"></h1>
-  <p class="lema">Monte o uniforme de gala. Cada item no seu lugar.</p>
-  <nav>
-    <button id="b-jogar" class="grande">Jogar</button>
-    <button id="b-tutorial" class="grande dois">Tutorial</button>
-    <button id="b-tarefas" class="grande dois">Tarefas</button>
-  </nav>
-  <div class="enfeite" aria-hidden="true"><img src="img/classe-1.svg" alt=""><img src="img/classe-2.svg" alt=""><img src="img/classe-3.svg" alt=""><img src="img/classe-4.svg" alt=""><img src="img/classe-5.svg" alt=""><img src="img/classe-6.svg" alt=""></div>
-  <div class="util"><button class="bt b-cheia"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></svg>Tela cheia</button>
-  <button class="bt b-som"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="onda" d="M16 8c3 2 3 6 0 8v-3c1-1 1-1 0-2zm2-4c6 4 6 12 0 16v-3c4-3 4-7 0-10z"/></svg>Som</button></div>
+  <h1><img src="img/logo.webp" alt="Zera RUD" width="1150" height="290"></h1>
+  <section class="quadro">
+    <div class="recado"><p class="lema" id="i-ola"></p><div id="i-marca"><i></i><span></span></div><div id="i-nuvem"><button class="grande google b-nuvem"></button><p class="situacao"></p></div></div>
+    <div class="comandos"><button id="b-jogar" class="grande"></button><nav><button id="b-tarefas" class="grande dois">Tarefas</button><button id="b-tutorial" class="grande dois">Tutorial</button></nav></div>
+  </section>
+  <div class="util"><button class="bt b-ajustes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="m10 2-.5 3-2 1L4.700 5 2.700 8.400 5 10.500v3L2.700 15.600l2 3.400 2.800-1 2 1 .5 3h4l.5-3 2-1 2.800 1 2-3.400-2.300-2.100v-3l2.300-2.100-2-3.400-2.800 1-2-1L14 2zm2 6.500a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7z"/></svg>Ajustes</button><button class="bt b-som"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="onda" d="M16 8c3 2 3 6 0 8v-3c1-1 1-1 0-2zm2-4c6 4 6 12 0 16v-3c4-3 4-7 0-10z"/></svg>Som</button><button class="bt b-cheia"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></svg>Tela cheia</button></div>
+</main>
+
+<main id="ajustes" class="tela" hidden>
+  <header><button class="bt b-inicio"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg>Voltar</button><h2>Ajustes</h2></header>
+  <div class="blocos">
+    <section><h3>Som</h3>
+      <label>Volume da trilha <output id="o-musica"></output><input id="v-musica" type="range" min="0" max="10" step="1"></label>
+      <label>Volume dos efeitos <output id="o-efeitos"></output><input id="v-efeitos" type="range" min="0" max="10" step="1"></label>
+      <fieldset><legend>Trilha</legend><div id="trilhas"></div></fieldset></section>
+    <section id="s-nuvem"><h3>Progresso no Google Drive</h3><p class="situacao"></p><p class="miudo">Fica em uma pasta escondida que só o jogo vê. O jogo não acessa nome, e-mail, foto nem seus outros arquivos. A janela do Google mostra o nome “Quiz de Classe”, porque os dois jogos usam o mesmo cadastro.</p>
+      <div class="botoes"><button class="grande google b-nuvem"></button><button id="b-desligar" class="grande dois">Desligar</button></div><p class="miudo"><a href="privacidade.html">Política de privacidade</a></p></section>
+    <section><h3>Jogo</h3><fieldset><legend>Lado da prancheta</legend><div id="lados"><button data-lado="e">Esquerda</button><button data-lado="d">Direita</button></div></fieldset>
+      <div class="botoes"><button id="b-apagar" class="grande perigo">Apagar o progresso</button></div></section>
+  </div>
 </main>
 
 <main id="lista" class="tela" hidden>
-  <header><button id="b-voltar" class="bt"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg>Voltar</button><h2>Tarefas</h2><p id="total"></p></header>
+  <header><button class="bt b-inicio"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9z"/></svg>Voltar</button><h2>Tarefas</h2><p id="total"></p></header>
   <ol id="grade"></ol>
 </main>
 

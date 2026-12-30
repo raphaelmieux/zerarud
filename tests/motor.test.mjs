@@ -48,3 +48,16 @@ test('pontuação', () => {
   const t = TAREFAS[0]; assert.equal(pontuar(t, 0, 10).estrelas, 3); assert.equal(pontuar(t, 1, 10).estrelas, 2); assert.equal(pontuar(t, 9, 9999).estrelas, 1);
   assert.ok(pontuar(t, 99, 9999).total > 0);
 });
+
+test('juntar guarda o melhor de cada aparelho e a partida mais recente', async () => {
+  const { juntar } = await import('../js/motor.js');
+  const a = { estrelas: { x: 3, y: 1 }, pontos: { x: 900 }, tutorial: false, partida: { id: 'velha' }, mod: 5 }, b = { estrelas: { y: 2, z: 1 }, pontos: { x: 700 }, tutorial: true, partida: null, mod: 9 };
+  for (const r of [juntar(a, b), juntar(b, a)]) assert.deepEqual(r, { estrelas: { x: 3, y: 2, z: 1 }, pontos: { x: 900 }, tutorial: true, partida: null, mod: 9 });
+});
+test('reabrir devolve a partida igual e ignora dados estranhos', async () => {
+  const { reabrir, vazio } = await import('../js/motor.js');
+  const certo = { ...vazio(), ...TAREFAS.at(-1).certo };
+  assert.deepEqual(reabrir(certo), certo);
+  assert.deepEqual(reabrir({ nome: ['d1', 'xx', '__proto__'], outro: ['d1'], classes: 'pin1' }), vazio());
+  assert.deepEqual(reabrir(null), vazio());
+});
