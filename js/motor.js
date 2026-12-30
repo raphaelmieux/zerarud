@@ -72,8 +72,16 @@ const REGRA = {
 function porqueSobra(id, tarefa) {
   if ((id === 'nomeB' || /^divB/.test(id) || id === 'globoB') && !tarefa.branca) return 'É da camisa branca, e esta é a caqui.';
   if ((id === 'nomeC' || /^divC/.test(id) || id === 'globoC') && tarefa.branca) return 'É da camisa caqui, e esta é a branca.';
-  if (/^div/.test(id)) return 'A divisa acompanha a última classe avançada concluída.';
+  if (id === 'divL') return 'A divisa de Líder é do Líder investido que tem as seis avançadas.';
+  if (/^div/.test(id)) return 'A divisa vai só até onde as avançadas seguem sem falha, a partir de Amigo da Natureza.';
   if (/^globo/.test(id)) return 'O globo acompanha o nível de liderança.';
+  if (/^pinL/.test(id)) return 'O pin de liderança é só de quem já foi investido naquele nível.';
+  if (id === 'exc') return tarefa.branca ? 'Na camisa branca, a excelência vem depois de 5 anos seguidos de serviço com avaliação positiva da igreja.' : 'Na camisa caqui, a excelência pede duas classes seguidas, com regular e avançada, em dois anos seguidos.';
+  if (id === 'tempo') return tarefa.branca ? 'A estrela é para quem tem 2 anos ou mais de camisa branca.' : 'Na camisa caqui não se usa tempo de serviço.';
+  if (id === 'cargo') return 'Na camisa caqui não se usa tarja de cargo.';
+  if (id === 'batismo') return 'Quem ainda não foi batizado não usa este pin.';
+  if (/^bar/.test(id)) return 'Esta classe avançada não foi concluída.';
+  if (/^pin/.test(id)) return 'Esta classe regular não foi concluída.';
   return 'A tarefa não pede este item.';
 }
 

@@ -2,18 +2,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { ITENS, LUGARES, TAREFAS, TUTORIAL } from '../js/gabarito.js';
+import { ITENS, LUGARES, TAREFAS, TUTORIAL, conferir, montar } from '../js/gabarito.js';
 import { posicoes, lugarPerto, vazio, colocar, inspecionar, pontuar, lerTarefas } from '../js/motor.js';
 
 const textos = lerTarefas(readFileSync(new URL('../conteudo/tarefas.txt', import.meta.url), 'utf8'));
 const resolver = (t) => { const p = vazio(); for (const [l, ids] of Object.entries(t.certo)) ids.forEach((id) => assert.ok(colocar(p, id, l))); return p; };
 const perto = (a, b, m) => assert.ok(Math.abs(a - b) <= 1.6, `${m}: ${a} e ${b}`);
 
-test('são 29 tarefas, em ordem de itens, todas com texto e artes', () => {
-  assert.equal(TAREFAS.length, 29);
-  TAREFAS.forEach((t, i) => { if (i) assert.ok(t.itens >= TAREFAS[i - 1].itens); assert.ok(textos[t.id]?.titulo && textos[t.id]?.texto, t.id); });
-  assert.equal(Object.keys(textos).length, 29);
+test('29 tarefas e 24 desafios, em ordem de itens, todos com texto e artes', () => {
+  assert.equal(TAREFAS.filter((t) => t.grupo === 'Tarefa').length, 29); assert.equal(TAREFAS.filter((t) => t.grupo === 'Desafio').length, 24);
+  TAREFAS.forEach((t, i) => { if (i && t.grupo === TAREFAS[i - 1].grupo) assert.ok(t.itens >= TAREFAS[i - 1].itens); assert.ok(textos[t.id]?.titulo && textos[t.id]?.texto, t.id); });
+  assert.deepEqual(Object.keys(textos).sort(), TAREFAS.map((t) => t.id).sort());
   for (const it of Object.values(ITENS)) assert.ok(existsSync(new URL('../' + it.img, import.meta.url)), it.img);
+});
+test('as fichas respeitam as regras, e o texto diz a mesma idade, batismo e tempo', () => {
+  for (const { id, ficha: f } of TAREFAS) {
+    const x = textos[id].texto; assert.deepEqual(conferir(f), [], id);
+    assert.match(x, new RegExp(`de ${f.idade} anos`), id);
+    assert.equal(!/[Nn]ão (é )?batizad/.test(x), f.batizado, id); assert.match(x, /batizad/i, id);
+    if (f.anos) assert.match(x, new RegExp(`há ${f.anos} anos?`), id);
+  }
+});
+test('regras do uniforme', () => {
+  const base = { branca: false, idade: 15, batizado: true, regulares: [1, 2, 3, 4, 5, 6], avancadas: [], nivel: 0, anos: 0, exc: null }, certo = (m) => montar('x', { ...base, ...m }).certo;
+  const seis = [1, 2, 3, 4, 5, 6], branco = { branca: true, idade: 30, anos: 3 };
+  assert.deepEqual(certo({ avancadas: [1, 2, 4] }).eBase, ['divC2']); assert.deepEqual(certo({ avancadas: [2, 3] }).eBase, []);
+  assert.deepEqual(certo({ ...branco, nivel: 1, avancadas: [1, 2, 3, 5] }).eBase, ['divB3']); assert.deepEqual(certo({ ...branco, nivel: 1 }).eBase, []);
+  assert.deepEqual(certo({ ...branco, nivel: 1, avancadas: seis }).eBase, ['divL']); assert.deepEqual(certo({ ...branco, avancadas: seis }).eBase, ['divB6']);
+  assert.deepEqual(certo({ ...branco, anos: 1 }).dBase, []); assert.deepEqual(certo({ ...branco, anos: 2 }).dBase, ['tempo']); assert.deepEqual(certo({ ...branco, batizado: false }).dCargo, ['cargo']);
+  for (const m of [{ regulares: [1], avancadas: [2] }, { ...branco, nivel: 1, regulares: [1] }, { ...branco, nivel: 1, batizado: false }, { ...branco, nivel: 2 }, { anos: 2 }, { branca: true, idade: 17, anos: 2 }, { exc: 'caqui', avancadas: [1, 3] }, { ...branco, exc: 'branca' }]) assert.ok(conferir({ ...base, ...m }).length, JSON.stringify(m));
 });
 test('a solução passa e cada item encaixa solto no próprio lugar', () => {
   for (const t of [...TAREFAS, TUTORIAL]) {
@@ -56,7 +73,7 @@ test('juntar guarda o melhor de cada aparelho e a partida mais recente', async (
 });
 test('reabrir devolve a partida igual e ignora dados estranhos', async () => {
   const { reabrir, vazio } = await import('../js/motor.js');
-  const certo = { ...vazio(), ...TAREFAS.at(-1).certo };
+  const certo = { ...vazio(), ...TAREFAS.at(-1).certo, barTopo: ['exc'] };
   assert.deepEqual(reabrir(certo), certo);
   assert.deepEqual(reabrir({ nome: ['d1', 'xx', '__proto__'], outro: ['d1'], classes: 'pin1' }), vazio());
   assert.deepEqual(reabrir(null), vazio());

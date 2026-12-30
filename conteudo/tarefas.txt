@@ -1,117 +1,220 @@
 # Textos das tarefas do Zera RUD
+# Pode mudar título e texto à vontade. Não mude o nome entre colchetes.
+# A resposta de cada tarefa fica em js/gabarito.js: se mudar uma informação aqui (idade, classes, anos), mude lá também.
+
+# ---------- TAREFAS
 
 [caqui simples]
 título: Sem classes
-texto: Desbravador batizado que ainda não foi investido em nenhuma classe.
+texto: Desbravador de 10 anos, batizado, que ainda não foi investido em nenhuma classe.
 
 [caqui 10A]
 título: Amigo
-texto: Desbravador batizado que concluiu a classe de Amigo, mas nenhuma avançada.
+texto: Desbravador de 10 anos, batizado, que concluiu a classe de Amigo, mas nenhuma avançada.
 
 [caqui 10AN]
 título: Amigo da Natureza
-texto: Desbravador batizado que concluiu a classe de Amigo e a de Amigo da Natureza.
+texto: Desbravador de 10 anos, batizado, que concluiu a classe de Amigo e a de Amigo da Natureza.
 
 [caqui 11C]
 título: Companheiro
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza.
+texto: Desbravador de 11 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza. Falta uma avançada para receber a barreta de excelência.
 
 [caqui 11CE]
 título: Companheiro de Excursionismo
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
+texto: Desbravador de 11 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Fez tudo em dois anos seguidos e recebeu a barreta de excelência.
 
 [caqui 12Q]
 título: Pesquisador
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
+texto: Desbravador de 12 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 12QCB]
 título: Pesquisador de Campo e Bosque
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
+texto: Desbravador de 12 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 13P]
 título: Pioneiro
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
+texto: Desbravador de 13 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 13PNF]
 título: Pioneiro de Novas Fronteiras
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
+texto: Desbravador de 13 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 14E]
 título: Excursionista
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
+texto: Desbravador de 14 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 14EM]
 título: Excursionista na Mata
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
+texto: Desbravador de 14 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 15G]
 título: Guia
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
+texto: Desbravador de 15 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [caqui 15GE]
 título: Guia de Exploração
-texto: Desbravador batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Também recebeu a barreta de excelência.
+texto: Desbravador de 15 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
 
 [branco simples]
 título: Sem classes
-texto: Aspirante a Líder batizado que ainda não foi investido em nenhuma classe.
+texto: Aspirante a Líder de 18 anos, batizado, que ainda não foi investido em nenhuma classe. Tem cargo e usa a camisa branca há 2 anos. Não recebeu a barreta de excelência.
 
 [branco 10A]
 título: Amigo
-texto:  Aspirante a Líder batizado que concluiu a classe de Amigo, mas nenhuma avançada.
+texto: Aspirante a Líder de 18 anos, batizado, que concluiu a classe de Amigo, mas nenhuma avançada. Tem cargo e usa a camisa branca há 2 anos. Não recebeu a barreta de excelência.
 
 [branco 10AN]
 título: Amigo da Natureza
-texto:  Aspirante a Líder batizado que concluiu a classe de Amigo e a de Amigo da Natureza.
+texto: Aspirante a Líder de 18 anos, batizado, que concluiu a classe de Amigo e a de Amigo da Natureza. Tem cargo e usa a camisa branca há 2 anos. Não recebeu a barreta de excelência.
 
 [branco 11C]
 título: Companheiro
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza.
+texto: Aspirante a Líder de 18 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza. Tem cargo e usa a camisa branca há 2 anos. Não recebeu a barreta de excelência.
 
 [branco 11CE]
 título: Companheiro de Excursionismo
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo.
+texto: Aspirante a Líder de 19 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Tem cargo e usa a camisa branca há 2 anos. Não recebeu a barreta de excelência.
 
 [branco 12Q]
 título: Pesquisador
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Ainda não é Líder investido.
+texto: Aspirante a Líder de 19 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 3 anos. Não recebeu a barreta de excelência.
 
 [branco 12QCB]
 título: Pesquisador de Campo e Bosque
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
+texto: Aspirante a Líder de 19 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 3 anos. Não recebeu a barreta de excelência.
 
 [branco 13P]
 título: Pioneiro
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
+texto: Aspirante a Líder de 19 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 3 anos. Não recebeu a barreta de excelência.
 
 [branco 13PNF]
 título: Pioneiro de Novas Fronteiras
-texto:  Aspirante a Líder batizado que batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
+texto: Aspirante a Líder de 20 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 4 anos. Não recebeu a barreta de excelência.
 
 [branco 14E]
 título: Excursionista
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
+texto: Aspirante a Líder de 20 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 4 anos. Não recebeu a barreta de excelência.
 
 [branco 14EM]
 título: Excursionista na Mata
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Ainda não é Líder investido.
+texto: Aspirante a Líder de 20 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 4 anos. Não recebeu a barreta de excelência.
 
 [branco 15G]
 título: Guia
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Ainda não é Líder investido. Também recebeu a barreta de excelência.
+texto: Aspirante a Líder de 21 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 5 anos seguidos. A igreja avaliou bem esse serviço, e ele recebeu a barreta de excelência.
 
 [branco 15GE]
 título: Guia de Exploração
-texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Ainda não é Líder investido. Também recebeu a barreta de excelência.
+texto: Aspirante a Líder de 21 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Ainda não é Líder investido. Tem cargo e usa a camisa branca há 5 anos seguidos. A igreja avaliou bem esse serviço, e ele recebeu a barreta de excelência.
 
 [branco L]
 título: Líder
-texto: Líder investido completo e excelente.
+texto: Líder investido de 22 anos, batizado, com todas as classes regulares e avançadas. Tem cargo e usa a camisa branca há 6 anos seguidos. A igreja avaliou bem esse serviço, e ele recebeu a barreta de excelência.
 
 [branco LM]
 título: Líder Máster
-texto: Líder Máster investido completo e excelente.
+texto: Líder Máster investido de 25 anos, batizado, com todas as classes regulares e avançadas. Tem cargo e usa a camisa branca há 9 anos seguidos. A igreja avaliou bem esse serviço, e ele recebeu a barreta de excelência.
 
 [branco LMAV]
 título: Líder Máster Avançado
-texto: Líder Máster Avançado investido completo e excelente.
+texto: Líder Máster Avançado investido de 28 anos, batizado, com todas as classes regulares e avançadas. Tem cargo e usa a camisa branca há 12 anos seguidos. A igreja avaliou bem esse serviço, e ele recebeu a barreta de excelência.
+
+# ---------- DESAFIOS
+# Aqui o texto conta a história, e o jogador decide pelas regras.
+
+[caqui sem batismo]
+título: Primeiro uniforme
+texto: Desbravadora de 10 anos que acabou de entrar no clube. Não é batizada e ainda não concluiu nenhuma classe.
+
+[caqui sem amigo da natureza]
+título: Faltou a primeira
+texto: Desbravador de 12 anos, batizado. Concluiu Amigo e Companheiro, mas das avançadas só tem Companheiro de Excursionismo.
+
+[caqui pulou companheiro]
+título: Um ano fora
+texto: Desbravadora de 12 anos, não batizada. Concluiu Amigo e Amigo da Natureza, passou um ano fora do clube e voltou para concluir Pesquisador. A avançada de Pesquisador ela não terminou.
+
+[caqui avancada no meio]
+título: Buraco no meio
+texto: Desbravador de 12 anos, batizado. Tem as regulares de Amigo, Companheiro e Pesquisador. Das avançadas, concluiu Amigo da Natureza e Pesquisador de Campo e Bosque.
+
+[caqui ano parado]
+título: Sem pressa
+texto: Desbravadora de 12 anos, batizada. Concluiu Amigo e Amigo da Natureza aos 10 anos. Aos 11 não concluiu nada. Aos 12, terminou Companheiro e Companheiro de Excursionismo.
+
+[caqui comecou aos 11]
+título: Começou aos 11
+texto: Desbravador de 12 anos, batizado. Entrou no clube aos 11 e fez Companheiro com a avançada. No ano seguinte, fez Pesquisador, também com a avançada. A classe de Amigo ele nunca fez.
+
+[caqui seis regulares]
+título: Só as regulares
+texto: Desbravadora de 15 anos, batizada. Concluiu as seis classes regulares, uma por ano, mas nunca terminou uma avançada.
+
+[caqui alternado]
+título: Ano sim, ano não
+texto: Desbravador de 15 anos, batizado. Fez Amigo aos 10, Pesquisador aos 12 e Excursionista aos 14, cada uma com a sua avançada. Nos outros anos não concluiu nenhuma classe.
+
+[caqui divisa parou]
+título: Quatro classes, três avançadas
+texto: Desbravadora de 13 anos, batizada. Fez uma classe regular por ano, de Amigo a Pioneiro, cada uma com a avançada no mesmo ano. A única avançada que faltou foi a de Pesquisador.
+
+[caqui comecou aos 14]
+título: Chegou no fim
+texto: Desbravador de 15 anos, não batizado. Entrou no clube aos 14 e fez Excursionista com a avançada. Aos 15, fez Guia, também com a avançada.
+
+[caqui quase tudo]
+título: Quatro avançadas
+texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista. Aos 10 não terminou a avançada, mas depois disso concluiu todas no mesmo ano da regular.
+
+[caqui falta uma]
+título: Falta uma
+texto: Desbravador de 15 anos, batizado. Fez uma classe regular por ano, de Amigo a Guia, cada uma com a avançada no mesmo ano. Só não concluiu a avançada de Pioneiro.
+
+[branco recem-chegado]
+título: Primeira camisa branca
+texto: Jovem de 16 anos que acabou de entrar no clube e veste a camisa branca pela primeira vez. Não é batizado e não tem nenhuma classe.
+
+[branco trouxe a excelencia]
+título: Da caqui para a branca
+texto: Jovem de 17 anos, batizada, que usa a camisa branca há 1 ano. Aos 10 fez Amigo e aos 11 fez Companheiro, cada uma com a sua avançada, e recebeu a excelência. Depois disso não concluiu mais nenhuma classe.
+
+[branco amigo e guia]
+título: A primeira e a última
+texto: Jovem de 19 anos, batizado, que usa a camisa branca há 3 anos. Concluiu Amigo aos 10 e Guia aos 15. Não tem outras classes nem avançadas.
+
+[branco so servico]
+título: Cinco anos servindo
+texto: Batizada, de 21 anos, usa a camisa branca há 5 anos seguidos. Não concluiu nenhuma classe. A igreja avaliou o serviço dela nesse período, e o resultado foi positivo.
+
+[branco avaliacao negativa]
+título: Avaliação negativa
+texto: Batizado, de 22 anos, usa a camisa branca há 6 anos seguidos. Tem as regulares de Amigo a Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[branco servico interrompido]
+título: Saiu e voltou
+texto: Batizada, de 23 anos. Usou a camisa branca por 3 anos, passou um ano fora e voltou há 3 anos. Tem as regulares de Amigo, Companheiro e Pioneiro. Das avançadas, tem a de Amigo e a de Pioneiro.
+
+[branco sem batismo]
+título: Tudo, menos o batismo
+texto: Jovem de 17 anos, não batizado, que usa a camisa branca há 1 ano. Dos 10 aos 15, fez uma classe por ano, sempre com a avançada, e completou as seis.
+
+[branco lider sem avancadas]
+título: Líder sem avançadas
+texto: Líder investida de 19 anos, batizada, que usa a camisa branca há 3 anos. Tem todas as classes regulares e nenhuma avançada.
+
+[branco lider com falha]
+título: Líder com uma falha
+texto: Líder investido de 20 anos, batizado, que usa a camisa branca há 4 anos. Tem todas as regulares. Das avançadas, faltam Pioneiro de Novas Fronteiras e Guia de Exploração. Não recebeu excelência na camisa caqui.
+
+[branco lider reprovado]
+título: Líder sem excelência
+texto: Líder investida de 22 anos, batizada, que usa a camisa branca há 6 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[branco master novo]
+título: Máster aos 20
+texto: Líder Máster investido de 20 anos, batizado, que usa a camisa branca há 4 anos. Dos 10 aos 15, fez uma classe por ano, sempre com a avançada, e recebeu a excelência na camisa caqui.
+
+[branco avancado negativo]
+título: Máster Avançado
+texto: Líder Máster Avançado investida de 27 anos, batizada, que usa a camisa branca há 11 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.

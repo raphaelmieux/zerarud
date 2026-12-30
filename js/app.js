@@ -12,7 +12,32 @@ let salvo = { estrelas: {}, pontos: {}, tutorial: false, partida: null, mod: 0, 
 try { salvo = { ...salvo, ...JSON.parse(localStorage.getItem(CHAVE)) }; } catch { /* primeira vez */ }
 const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(salvo)); } catch { /* sem espaço */ } };
 const avancou = (ms) => { salvo.mod = Date.now(); guardar(); Nuvem.agendar(ms); }; // mudou o progresso, não só um ajuste
-const liberada = (i) => i === 0 || !!salvo.estrelas[TAREFAS[i - 1].id];
+const liberada = (i) => TAREFAS[i].n === 1 || !!salvo.estrelas[TAREFAS[i - 1].id];
+
+// ---------- movimento: tudo entra e sai deslizando, com um pan amortecido
+const AMORTECE = 'cubic-bezier(.16,1,.3,1)', calmo = matchMedia('(prefers-reduced-motion:reduce)');
+function entrar(alvo, de, atraso = 0, ms = 800, some = true) {
+  const e = typeof alvo === 'string' ? $(alvo) : alvo; e.classList.remove('saindo');
+  e.getAnimations().forEach((a) => a.id === 'pan' && a.cancel());
+  if (!calmo.matches) e.animate([{ translate: de, ...(some && { opacity: 0 }) }, { translate: '0 0', ...(some && { opacity: 1 }) }], { id: 'pan', duration: ms, delay: atraso, easing: AMORTECE, fill: 'backwards' });
+}
+function sair(alvo, para, ms = 600) { // já está "hidden" para o jogo; só continua na tela até terminar de deslizar
+  const e = $(alvo); if (calmo.matches) return;
+  e.getAnimations().forEach((a) => a.id === 'pan' && a.cancel()); e.classList.add('saindo');
+  const a = e.animate([{ translate: '0 0', opacity: 1 }, { translate: para, opacity: para === '0 0' ? 0 : 1 }], { id: 'pan', duration: ms, easing: AMORTECE });
+  a.onfinish = () => e.classList.remove('saindo');
+}
+
+// ---------- trama do tecido: corpo da camisa e cada peça costurada por cima, com o fio em outro sentido
+{
+  const X = 1500, manga = (x) => `M${x - 156.1 + X} 1180V236.4a137.7 137.7 0 0 1 137.7-137.7h36.8a137.7 137.7 0 0 1 137.7 137.7V1180z`;
+  const caixa = (x, y0, y1, m) => `M${x - m + X} ${y0}h${2 * m}V${y1}h${-2 * m}z`;
+  const bolso = (x) => `M${x - 178.4 + X} 304.4h356.8v339.2l-39.8 39.8h-277.2l-39.8-39.8z`;
+  const pecas = [[manga(284.4), 11], [manga(1735.6), -11]];
+  for (const x of [647.2, 1372.8]) pecas.push([`${bolso(x)}${caixa(x, 304.4, 435.8, 178.4)}${caixa(x, 435.8, 676, 51)}`, 0, 'evenodd'], [caixa(x, 435.8, 676, 51), 4], [caixa(x, 304.4, 435.8, 178.4), 90]);
+  pecas.push([`M0 0H5020V1180H0z${manga(284.4)}${manga(1735.6)}${bolso(647.2)}${bolso(1372.8)}`, 0, 'evenodd']);
+  for (const [p, fio, regra = 'nonzero'] of pecas) { const i = document.createElement('i'); i.style.clipPath = `path(${regra},"${p}")`; i.style.setProperty('--fio', fio + 'deg'); $('#sarja').append(i); }
+}
 
 // ---------- palco
 let escala = 1, compacto = false, ox = 0;
@@ -75,7 +100,7 @@ function mostrarLugares(id, alvo) {
   }
 }
 let avisoT;
-function avisar(t, ms = 2200) { clearTimeout(avisoT); $('#aviso').textContent = t; if (ms) avisoT = setTimeout(() => { $('#aviso').textContent = jogo?.passo ? jogo.passo.texto : ''; }, ms); }
+function avisar(t, ms = 2200) { clearTimeout(avisoT); if (t && !$('#aviso').textContent) entrar('#aviso', '0 -40px', 0, 500); $('#aviso').textContent = t; if (ms) avisoT = setTimeout(() => { $('#aviso').textContent = jogo?.passo ? jogo.passo.texto : ''; }, ms); }
 
 function marcar(id) {
   marcado = id; mostrarLugares(id); desenhar();
@@ -151,12 +176,15 @@ setInterval(() => {
 }, 250);
 
 // ---------- cartões
-function cartao(conteudo, acoes) {
+function cartao(conteudo, acoes, lado = '14% 0') {
+  const troca = $('#veu').classList.contains('saindo'); // um cartão logo depois do outro: só o conteúdo desliza
   const nav = el('div', { className: 'acoes' });
   acoes.forEach(([t, f], i) => nav.append(el('button', { className: 'grande' + (i ? ' dois' : ''), textContent: t, onclick: () => { fechar(); f?.(); } })));
-  $('#cartao').replaceChildren(el('div', {}, ...conteudo, nav)); $('#veu').hidden = false; $('#cartao').scrollTop = 0; $('#cartao').focus({ preventScroll: true });
+  $('#cartao').replaceChildren(el('div', {}, ...conteudo, nav)); $('#veu').hidden = false;
+  if (troca) { entrar('#veu', '0 0', 0, 0, false); entrar($('#cartao').firstChild, lado); } else { entrar('#veu', '0 0', 0, 350); entrar('#cartao', '0 45vh'); }
+  $('#cartao').scrollTop = 0; $('#cartao').focus({ preventScroll: true });
 }
-const fechar = () => { $('#veu').hidden = true; };
+const fechar = () => { if ($('#veu').hidden) return; $('#veu').hidden = true; sair('#veu', '0 0', 350); };
 const estrelas = (n) => { const d = el('div', { className: 'estrelas', role: 'img', ariaLabel: `${n} de 3 estrelas` }); for (let i = 0; i < 3; i++) d.append(el('i', { className: i < n ? 'tem' : '' })); return d; };
 const texto = (t) => textos[t.id] || { titulo: t.id, texto: 'Texto da tarefa não encontrado em conteudo/tarefas.txt.' };
 const linha = (id, titulo, desc) => el('li', { className: id ? '' : 'so' }, id ? el('img', { src: ITENS[id]?.img || LENCOS[id].img, alt: '' }) : '', el('div', {}, el('b', { textContent: titulo }), desc));
@@ -171,7 +199,7 @@ function abrirPrancheta(abrir) {
 }
 function escreverPrancheta() {
   const t = jogo.tarefa, x = texto(t), n = naRoupa(jogo.postos);
-  $('#p-meta').textContent = `Tarefa ${TAREFAS.indexOf(t) + 1} de ${TAREFAS.length}, camisa ${t.branca ? 'branca' : 'caqui'}`;
+  $('#p-meta').textContent = `${t.grupo} ${t.n} de ${t.de}, camisa ${t.branca ? 'branca' : 'caqui'}`;
   $('#p-titulo').textContent = x.titulo; $('#p-texto').textContent = x.texto;
   $('#p-conta').textContent = `${n} de ${t.itens} itens no uniforme${t.lenco ? `. Lenço: ${jogo.lenco ? 'escolhido' : 'falta escolher'}` : ''}. Bônus de tempo até ${relogio(meta(t))}.`;
   $('#b-comecar').textContent = jogo.comecou ? 'Recolher' : n || jogo.tempo ? 'Continuar' : 'Começar'; $('#b-refazer').hidden = !n;
@@ -191,19 +219,36 @@ function mudarLado(l) {
 }
 
 // ---------- telas
+let atual = null;
 function tela(nome) {
+  const antes = atual; atual = nome;
   for (const n of ['inicio', 'lista', 'ajustes']) $('#' + n).hidden = nome !== n;
   corpo.classList.toggle('em-jogo', nome === 'jogo'); palco.classList.toggle('jogando', nome === 'jogo');
   if (nome !== 'jogo') { jogo = null; marcado = null; $('#mao').hidden = true; avisar('', 0); vestir(false); lencoEl.lider.classList.add('fora'); lencoEl.desbravador.classList.toggle('fora', nome === 'inicio'); }
   if (nome === 'lista') listar(); if (nome === 'inicio') receberJogador(); if (nome === 'ajustes') pintarAjustes();
+  if (nome === 'jogo') return entrarEmJogo(antes);
+  if (antes === nome) return;
+  if (!antes) { entrar('#inicio h1', '0 -60vh', 100, 1100); entrar('.quadro', '0 60vh', 220, 1100); return entrar('.util', '0 40vh', 360, 1100); }
+  // o início fica à esquerda, as outras telas à direita e a camisa embaixo
+  entrar('#' + nome, antes === 'jogo' ? '0 -100%' : nome === 'inicio' ? '-100% 0' : '100% 0', 0, 800, false);
+  if (antes !== 'jogo') sair('#' + antes, antes === 'inicio' ? '-100% 0' : '100% 0', 800);
+  const partes = nome === 'lista' ? $('#grade').children : nome === 'ajustes' ? document.querySelectorAll('.blocos section') : [];
+  [...partes].slice(0, 30).forEach((e, i) => entrar(e, '0 70px', 120 + i * 28));
 }
-function vestir(branca) { corpo.classList.toggle('branco', branca); $('#fundo').src = `img/fundo-${branca ? 'branco' : 'caqui'}.svg`; }
+function entrarEmJogo(antes) {
+  if (antes !== 'jogo') { if (antes) sair('#' + antes, '0 -100%', 800); entrar('#lado-e', '-150% 0', 250); entrar('#lado-d', '150% 0', 250); }
+  for (const p of ['#bandeja', '#feltro', '#pano', '#itens']) entrar(p, '0 520px', 60, 1100, false);
+  for (const id in lencoEl) if (!lencoEl[id].classList.contains('fora')) entrar(lencoEl[id], '0 -800px', 380, 1100, false);
+}
+function vestir(branca) { corpo.classList.toggle('branco', branca); const f = `img/pecas/camisa-${branca ? 'branca' : 'caqui'}.webp`; if ($('#fundo').getAttribute('src') !== f) { $('#fundo').src = f; entrar('#fundo', '0 60px', 0, 900); } }
 function listar() {
   let soma = 0;
-  $('#grade').replaceChildren(...TAREFAS.map((t, i) => {
+  const secao = (h, p) => el('li', { className: 'secao' }, el('h3', { textContent: h }), el('p', { textContent: p }));
+  $('#grade').replaceChildren(...TAREFAS.flatMap((t, i) => {
     const n = salvo.estrelas[t.id] || 0, x = texto(t), aberta = liberada(i); soma += n;
-    return el('li', {}, el('button', { className: t.branca ? 'branca' : '', disabled: !aberta, onclick: () => jogar(t) },
-      el('b', { textContent: `${i + 1}. ${x.titulo}` }), el('small', { textContent: aberta ? `Camisa ${t.branca ? 'branca' : 'caqui'}, ${t.itens} itens` : 'Conclua a anterior' }), aberta ? estrelas(n) : ''));
+    const li = el('li', {}, el('button', { className: t.branca ? 'branca' : '', disabled: !aberta, onclick: () => jogar(t) },
+      el('b', { textContent: `${t.n}. ${x.titulo}` }), el('small', { textContent: aberta ? `Camisa ${t.branca ? 'branca' : 'caqui'}, ${t.itens} itens` : 'Conclua a anterior' }), aberta ? estrelas(n) : ''));
+    return t.n > 1 ? [li] : [t.grupo === 'Tarefa' ? secao('Tarefas', 'O texto diz o que a pessoa recebeu.') : secao('Desafios', 'O texto conta a história, e você decide pelas regras.'), li];
   }));
   $('#total').textContent = `${soma} de ${TAREFAS.length * 3} estrelas`;
 }
@@ -215,11 +260,12 @@ function jogar(tarefa, doZero) {
   corpo.classList.toggle('no-tutorial', jogo.tutorial);
   vestir(tarefa.branca); tela('jogo'); mostrarLugares(null); avisar('', 0); $('#mao').hidden = true; $('#b-inspecao').classList.remove('chama');
   $('#relogio').textContent = relogio(jogo.tempo);
-  desenhar();
-  if (!jogo.tutorial) { escreverPrancheta(); abrirPrancheta(true); }
+  // as peças já nascem no lugar e sobem junto com a bandeja
+  palco.classList.add('parado'); desenhar(); void palco.offsetWidth; palco.classList.remove('parado');
+  if (!jogo.tutorial) { escreverPrancheta(); abrirPrancheta(true); entrar(prancheta, `${salvo.lado === 'd' ? 130 : -130}% 0`, 350, 900, false); }
 }
 const emAndamento = () => TAREFAS.find((t, i) => t.id === salvo.partida?.id && liberada(i));
-function proxima() { const i = TAREFAS.findIndex((t, i) => liberada(i) && !salvo.estrelas[t.id]); return i < 0 ? null : TAREFAS[i]; }
+const proxima = (grupo) => TAREFAS.find((t, i) => liberada(i) && !salvo.estrelas[t.id] && (!grupo || t.grupo === grupo)) || (grupo ? proxima() : null);
 
 function inspecao() {
   if (!jogo || jogo.fim) return;
@@ -247,9 +293,9 @@ function inspecao() {
   salvo.estrelas[t.id] = Math.max(salvo.estrelas[t.id] || 0, p.estrelas); salvo.pontos[t.id] = Math.max(salvo.pontos[t.id] || 0, p.total); salvo.partida = null; avancou(300);
   const dl = el('dl'); const par = (a, b, c = '') => dl.append(el('dt', { textContent: a, className: c }), el('dd', { textContent: b, className: c }));
   par(`Uniforme completo (${t.itens} itens)`, p.base); par('Aprovado na primeira inspeção', p.primeira); par('Bônus de tempo', p.tempo); if (p.desconto) par('Inspeções com erro', -p.desconto); par('Total', p.total, 'soma');
-  const seg = proxima(), acabou = !seg;
+  const seg = proxima(t.grupo), acabou = !seg;
   setTimeout(() => cartao([el('h2', { textContent: acabou ? 'Você zerou o RUD!' : 'Uniforme aprovado!' }), estrelas(p.estrelas), dl],
-    [acabou ? ['Ver tarefas', () => tela('lista')] : ['Próxima tarefa', () => jogar(seg)], ['Jogar de novo', () => jogar(t)], ...(acabou ? [] : [['Tarefas', () => tela('lista')]])]), 700);
+    [acabou ? ['Ver tarefas', () => tela('lista')] : [seg.grupo === 'Tarefa' ? 'Próxima tarefa' : 'Próximo desafio', () => jogar(seg)], ['Jogar de novo', () => jogar(t)], ...(acabou ? [] : [['Tarefas', () => tela('lista')]])]), 700);
 }
 
 // ---------- tutorial
@@ -281,8 +327,53 @@ function fimTutorial() {
   jogo.fim = true; jogo.passo = null; avisar('', 0); $('#b-inspecao').classList.remove('chama'); tocar('certo'); salvo.tutorial = true; avancou();
   cartao([el('h2', { textContent: 'Aprovado!' }), el('p', { textContent: 'Nas tarefas de verdade, a bandeja vem cheia. Leia o texto, escolha só o que ele pede e chame a inspeção.' }),
     el('p', { textContent: 'Na camisa branca há dois lenços: toque no certo. Para trocar, toque nele de novo.' }), el('p', { textContent: 'Você ganha uma estrela por completar, uma por acertar na primeira inspeção e uma por terminar no tempo do bônus.' })],
-  [['Jogar', () => { const t = proxima(); t ? jogar(t) : tela('lista'); }], ['Início', () => tela('inicio')]]);
+  [['Aprender as regras', () => regras(0, true)], ['Início', () => tela('inicio')]]);
 }
+
+// ---------- regras do uniforme: parte final do tutorial, e sempre à mão na prancheta e no início
+const p = (t) => el('p', { textContent: t });
+const REGRAS = [
+  ['Classes, barretas e divisa', () => [el('ul', {},
+    linha('pin3', 'Pin de classe', 'Cada classe regular dá um pin. Pode faltar classe no meio: os pins ficam lado a lado, em ordem.'),
+    linha('bar3', 'Barreta', 'Cada classe avançada dá uma barreta. Só tem a avançada quem tem a regular da mesma classe.'),
+    linha('divC2', 'Divisa', 'Conta só as avançadas seguidas, a partir de Amigo da Natureza. Quem tem as de Amigo, Companheiro e Pioneiro usa a divisa de Companheiro. Sem a de Amigo, não usa divisa.'))]],
+  ['Excelência na camisa caqui', () => [p('É preciso cumprir duas classes seguidas em dois anos seguidos. A classe só conta quando a regular e a avançada estão concluídas.'), el('ul', {},
+    linha('exc', 'Recebe', 'Fez Amigo com a avançada em um ano e Companheiro com a avançada no ano seguinte.'),
+    linha(null, 'Não recebe', 'Faltou uma das avançadas, pulou uma classe ou ficou um ano parado entre as duas.')), p('Quem recebeu não perde: continua com ela na camisa branca.')]],
+  ['Excelência na camisa branca', () => [p('A igreja avalia o serviço depois de 5 anos seguidos, contados a partir dos 16 anos de idade.'), el('ul', {},
+    linha('exc', 'Recebe', 'A avaliação foi positiva. Não importa quantas classes a pessoa concluiu.'),
+    linha(null, 'Não recebe', 'A avaliação foi negativa ou houve pausa nos 5 anos. Só o tempo de serviço não garante a barreta.')), p('A barreta de excelência fica sozinha, acima das outras.')]],
+  ['Cargo, tempo e batismo', () => [el('ul', {},
+    linha('cargo', 'Cargo', 'A camisa branca é usada a partir dos 16 anos, sempre com cargo. Quem não é batizado também tem cargo, mas não pode ser conselheiro nem diretor.'),
+    linha('tempo', 'Tempo de serviço', 'A partir de 2 anos de camisa branca. A camisa caqui não usa cargo nem esta estrela.'),
+    linha('batismo', 'Batismo', 'Só para quem é batizado, nas duas camisas.'))]],
+  ['Líderes', () => [el('ul', {},
+    linha('lider', 'Líder', 'É batizado e tem as seis classes regulares. Usa o lenço e o pin de Líder.'),
+    linha('pinLMA', 'Máster e Máster Avançado', 'O Máster tem também as seis avançadas. O Máster Avançado já passou por Máster. Cada nível soma um pin e muda o globo da manga.'),
+    linha('divL', 'Divisa de Líder', 'Só para Líder com as seis avançadas. Os outros usam a divisa das avançadas seguidas.'))]],
+];
+function regras(i, estudo, volta) {
+  const [titulo, corpo] = REGRAS[i], ultima = i === REGRAS.length - 1;
+  cartao([el('p', { className: 'meta', textContent: `Regra ${i + 1} de ${REGRAS.length}` }), el('h2', { textContent: titulo }), ...corpo()],
+    [ultima ? (estudo ? ['Testar a excelência', () => caso(0)] : ['Fechar']) : ['Próxima', () => regras(i + 1, estudo)],
+      ...(i ? [['Anterior', () => regras(i - 1, estudo, true)]] : []), ...(estudo ? [['Pular', () => tela('inicio')]] : ultima ? [] : [['Fechar']])], volta ? '-14% 0' : undefined);
+}
+const CASOS = [
+  ['Desbravador de 11 anos. Fez Amigo com a avançada aos 10 e Companheiro com a avançada aos 11.', true, 'São duas classes completas e seguidas, em dois anos seguidos.'],
+  ['Desbravadora de 12 anos. Fez Amigo com a avançada aos 10, parou um ano e fez Companheiro com a avançada aos 12.', false, 'As classes são seguidas, mas os anos não.'],
+  ['Usa a camisa branca há 6 anos seguidos. A avaliação da igreja foi negativa.', false, 'Passou dos 5 anos, mas sem avaliação positiva não recebe.'],
+  ['Usa a camisa branca há 5 anos seguidos e não concluiu nenhuma classe. A avaliação da igreja foi positiva.', true, 'Na camisa branca, o que conta é o serviço bem avaliado, com ou sem classes.'],
+];
+function caso(i) {
+  const [historia, recebe, porque] = CASOS[i], fim = i === CASOS.length - 1;
+  const responder = (r) => () => {
+    const ok = r === recebe; tocar(ok ? 'encaixa' : 'errado');
+    cartao([el('h2', { textContent: ok ? 'Isso mesmo!' : 'Não é isso' }), p(historia), el('ul', {}, linha(recebe ? 'exc' : null, recebe ? 'Recebe a excelência' : 'Não recebe a excelência', porque))],
+      [fim ? ['Jogar', () => { const t = proxima(); t ? jogar(t) : tela('lista'); }] : ['Próximo caso', () => caso(i + 1)], ...(fim ? [['Início', () => tela('inicio')]] : [])]);
+  };
+  cartao([el('p', { className: 'meta', textContent: `Caso ${i + 1} de ${CASOS.length}` }), el('h2', { textContent: 'Recebe a barreta de excelência?' }), el('p', { className: 'caso', textContent: historia })], [['Recebe', responder(true)], ['Não recebe', responder(false)]]);
+}
+document.querySelectorAll('.b-regras').forEach((b) => { b.onclick = () => regras(0); });
 
 // ---------- tela cheia e som
 const raiz = document.documentElement, podeCheia = !!(raiz.requestFullscreen || raiz.webkitRequestFullscreen);
@@ -341,11 +432,11 @@ $('#b-desligar').onclick = () => Nuvem.desligar();
 // ---------- início: quem volta continua de onde parou
 function receberJogador() {
   const p = emAndamento(), t = p || proxima(), soma = Object.values(salvo.estrelas).reduce((a, b) => a + b, 0), feitas = TAREFAS.filter((x) => salvo.estrelas[x.id]).length, novo = !feitas && !p;
-  const nome = t && `Tarefa ${TAREFAS.indexOf(t) + 1}: ${texto(t).titulo}`;
+  const nome = t && `${t.grupo.toLowerCase()} ${t.n}: ${texto(t).titulo}`, tar = t?.grupo === 'Tarefa';
   $('#i-ola').textContent = novo ? 'Monte o uniforme de gala. Cada item no seu lugar.' : !t ? 'Você zerou o RUD! Volte às tarefas para buscar as estrelas que faltam.'
-    : p ? `Você parou na ${nome.replace('Tarefa', 'tarefa')}. ${naRoupa(reabrir(salvo.partida.postos))} de ${t.itens} itens no uniforme.` : `Sua próxima é a ${nome.replace('Tarefa', 'tarefa')}.`;
+    : p ? `Você parou ${tar ? 'na' : 'no'} ${nome}. ${naRoupa(reabrir(salvo.partida.postos))} de ${t.itens} itens no uniforme.` : `${tar ? 'Sua próxima é a' : 'Seu próximo é o'} ${nome}.`;
   $('#b-jogar').textContent = novo ? 'Jogar' : t ? 'Continuar' : 'Ver tarefas';
-  $('#i-marca').hidden = novo; $('#i-marca i').style.setProperty('--p', `${feitas / TAREFAS.length * 100}%`); $('#i-marca span').textContent = `${feitas} de ${TAREFAS.length} tarefas, ${soma} estrelas`;
+  $('#i-marca').hidden = novo; $('#i-marca i').style.setProperty('--p', `${feitas / TAREFAS.length * 100}%`); $('#i-marca span').textContent = `${feitas} de ${TAREFAS.length} uniformes, ${soma} estrelas`;
   pintarNuvem();
 }
 

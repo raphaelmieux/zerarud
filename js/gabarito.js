@@ -1,4 +1,4 @@
-// O que existe no jogo: itens, lugares do uniforme e as 29 tarefas.
+// O que existe no jogo: itens, lugares do uniforme e as tarefas.
 // Medidas em "unidades de tela" das artes originais (2020 x 1180), tiradas das telas de referência.
 // Os textos das tarefas NÃO ficam aqui: estão em conteudo/tarefas.txt.
 
@@ -67,34 +67,91 @@ export const LENCOS = {
   lider: { img: 'img/pecas/lenco-lider.webp', x: 644.4, solto: 553, y: -31.5, nome: 'Lenço de Líder' },
 };
 
-// [tela, camisa, classes regulares, classes avançadas, barreta de excelência, nível de liderança]
-const TELAS = [
-  ['simples', 0, 0, 0, 0, 0], ['10A', 0, 1, 0, 0, 0], ['10AN', 0, 1, 1, 0, 0], ['11C', 0, 2, 1, 0, 0], ['11CE', 0, 2, 2, 1, 0],
-  ['12Q', 0, 3, 2, 1, 0], ['12QCB', 0, 3, 3, 1, 0], ['13P', 0, 4, 3, 1, 0], ['13PNF', 0, 4, 4, 1, 0], ['14E', 0, 5, 4, 1, 0],
-  ['14EM', 0, 5, 5, 1, 0], ['15G', 0, 6, 5, 1, 0], ['15GE', 0, 6, 6, 1, 0],
-  ['simples', 1, 0, 0, 0, 0], ['10A', 1, 1, 0, 0, 0], ['10AN', 1, 1, 1, 0, 0], ['11C', 1, 2, 1, 0, 0], ['11CE', 1, 2, 2, 0, 0],
-  ['12Q', 1, 3, 2, 0, 0], ['12QCB', 1, 3, 3, 0, 0], ['13P', 1, 4, 3, 0, 0], ['13PNF', 1, 4, 4, 0, 0], ['14E', 1, 5, 4, 0, 0],
-  ['14EM', 1, 5, 5, 0, 0], // é o arquivo "TELA branco 15G.png"
-  ['15G', 1, 6, 5, 1, 0],  // é o arquivo "TELA branco 15G_1.png"
-  ['15GE', 1, 6, 6, 1, 0], ['L', 1, 6, 6, 1, 1], ['LM', 1, 6, 6, 1, 2], ['LMAV', 1, 6, 6, 1, 3],
-];
+// ---------- quem está em cada tarefa
+// O jogador só vê o texto; a resposta sai da ficha, pelas regras do uniforme (montar) depois de conferida (conferir).
+// Ficha: branca, idade, batizado, regulares e avancadas (1 = Amigo ... 6 = Guia), nivel (1 Líder, 2 Máster, 3 Máster Avançado),
+// anos (seguidos de camisa branca) e exc: 'caqui' (duas classes completas em anos seguidos) ou 'branca' (5 anos bem avaliados).
+const ate = (n) => Array.from({ length: n }, (_, i) => i + 1);
+export const sequencia = (avancadas) => { let n = 0; while (avancadas.includes(n + 1)) n++; return n; };
 
-const ate = (n, p) => Array.from({ length: n }, (_, i) => p + (i + 1));
-export function montar(tela, branca, regulares, avancadas, exc, lider) {
-  const certo = {
-    dTopo: ['clube'], dMeio: ['d1'], eTopo: ['campo'], batismo: ['batismo'],
-    nome: [branca ? 'nomeB' : 'nomeC'],
-    eMeio: [lider === 3 ? 'globoLMA' : lider === 2 ? 'globoLM' : branca ? 'globoB' : 'globoC'],
-    classes: ate(regulares, 'pin'), barretas: ate(avancadas, 'bar'),
-    barTopo: exc ? ['exc'] : [], lideres: ['pinL', 'pinLM', 'pinLMA'].slice(0, lider),
-  };
-  if (branca) { certo.dCargo = ['cargo']; certo.dBase = ['tempo']; }
-  if (lider) certo.eBase = ['divL']; else if (avancadas) certo.eBase = [(branca ? 'divB' : 'divC') + avancadas];
-  const itens = Object.values(certo).flat().length;
-  return { id: `${branca ? 'branco' : 'caqui'} ${tela}`, branca: !!branca, certo, itens, lenco: branca ? (lider ? 'lider' : 'desbravador') : null };
+export function conferir(f) {
+  const e = [], falta = (l, n) => ate(n).some((c) => !l.includes(c));
+  if (f.avancadas.some((c) => !f.regulares.includes(c))) e.push('avançada sem a regular da mesma classe');
+  if (f.nivel && falta(f.regulares, 6)) e.push('Líder sem todas as regulares');
+  if (f.nivel && !f.batizado) e.push('Líder sem batismo');
+  if (f.nivel > 1 && falta(f.avancadas, 6)) e.push('Máster sem todas as avançadas');
+  if (!f.branca && (f.nivel || f.anos || f.idade < 10 || f.idade > 15)) e.push('camisa caqui é de 10 a 15 anos, sem liderança nem tempo de serviço');
+  if (!f.branca && f.regulares.some((c) => c + 9 > f.idade)) e.push('classe acima da idade');
+  if (f.branca && f.idade - f.anos < 16) e.push('camisa branca é a partir dos 16 anos');
+  if (f.exc === 'caqui' && !f.avancadas.some((c) => f.avancadas.includes(c + 1))) e.push('excelência na caqui pede duas classes completas seguidas');
+  if (f.exc === 'branca' && !(f.branca && f.anos >= 5)) e.push('excelência na branca pede 5 anos seguidos');
+  return e;
 }
-// A dificuldade é o número de itens; no empate, a caqui vem antes.
-export const TAREFAS = TELAS.map((t) => montar(...t)).sort((a, b) => a.itens - b.itens || a.branca - b.branca);
+
+export function montar(id, f) {
+  const { branca, nivel, avancadas } = f, seq = sequencia(avancadas);
+  const certo = {
+    dTopo: ['clube'], dMeio: ['d1'], eTopo: ['campo'], batismo: f.batizado ? ['batismo'] : [],
+    nome: [branca ? 'nomeB' : 'nomeC'],
+    eMeio: [nivel === 3 ? 'globoLMA' : nivel === 2 ? 'globoLM' : branca ? 'globoB' : 'globoC'],
+    classes: f.regulares.map((c) => 'pin' + c), barretas: avancadas.map((c) => 'bar' + c),
+    barTopo: f.exc ? ['exc'] : [], lideres: ['pinL', 'pinLM', 'pinLMA'].slice(0, nivel),
+    dCargo: branca ? ['cargo'] : [], dBase: branca && f.anos >= 2 ? ['tempo'] : [],
+    eBase: nivel && seq === 6 ? ['divL'] : seq ? [(branca ? 'divB' : 'divC') + seq] : [],
+  };
+  return { id, ficha: f, branca, certo, itens: Object.values(certo).flat().length, lenco: branca ? (nivel ? 'lider' : 'desbravador') : null };
+}
+const caqui = (idade, regulares, avancadas = [], exc = null, batizado = true) => ({ branca: false, idade, batizado, regulares, avancadas, nivel: 0, anos: 0, exc });
+const branca = (idade, anos, regulares, avancadas = [], exc = null, nivel = 0, batizado = true) => ({ branca: true, idade, batizado, regulares, avancadas, nivel, anos, exc });
+const ordenar = (fichas) => Object.entries(fichas).map(([id, f]) => montar(id, f)).sort((a, b) => a.itens - b.itens || a.branca - b.branca);
+
+// As 29 tarefas das telas originais, com as classes em sequência.
+const BASICAS = ordenar({
+  'caqui simples': caqui(10, []), 'caqui 10A': caqui(10, ate(1)), 'caqui 10AN': caqui(10, ate(1), ate(1)),
+  'caqui 11C': caqui(11, ate(2), ate(1)), 'caqui 11CE': caqui(11, ate(2), ate(2), 'caqui'),
+  'caqui 12Q': caqui(12, ate(3), ate(2), 'caqui'), 'caqui 12QCB': caqui(12, ate(3), ate(3), 'caqui'),
+  'caqui 13P': caqui(13, ate(4), ate(3), 'caqui'), 'caqui 13PNF': caqui(13, ate(4), ate(4), 'caqui'),
+  'caqui 14E': caqui(14, ate(5), ate(4), 'caqui'), 'caqui 14EM': caqui(14, ate(5), ate(5), 'caqui'),
+  'caqui 15G': caqui(15, ate(6), ate(5), 'caqui'), 'caqui 15GE': caqui(15, ate(6), ate(6), 'caqui'),
+  'branco simples': branca(18, 2, []), 'branco 10A': branca(18, 2, ate(1)), 'branco 10AN': branca(18, 2, ate(1), ate(1)),
+  'branco 11C': branca(18, 2, ate(2), ate(1)), 'branco 11CE': branca(19, 2, ate(2), ate(2)),
+  'branco 12Q': branca(19, 3, ate(3), ate(2)), 'branco 12QCB': branca(19, 3, ate(3), ate(3)),
+  'branco 13P': branca(19, 3, ate(4), ate(3)), 'branco 13PNF': branca(20, 4, ate(4), ate(4)),
+  'branco 14E': branca(20, 4, ate(5), ate(4)), 'branco 14EM': branca(20, 4, ate(5), ate(5)),
+  'branco 15G': branca(21, 5, ate(6), ate(5), 'branca'), 'branco 15GE': branca(21, 5, ate(6), ate(6), 'branca'),
+  'branco L': branca(22, 6, ate(6), ate(6), 'branca', 1), 'branco LM': branca(25, 9, ate(6), ate(6), 'branca', 2),
+  'branco LMAV': branca(28, 12, ate(6), ate(6), 'branca', 3),
+});
+// Desafios: classes salteadas, sem batismo, com e sem excelência, cada tipo de liderança.
+const DESAFIOS = ordenar({
+  'caqui sem batismo': caqui(10, [], [], null, false),
+  'caqui sem amigo da natureza': caqui(12, [1, 2], [2]),
+  'caqui pulou companheiro': caqui(12, [1, 3], [1], null, false),
+  'caqui avancada no meio': caqui(12, [1, 2, 3], [1, 3]),
+  'caqui ano parado': caqui(12, [1, 2], [1, 2]),
+  'caqui comecou aos 11': caqui(12, [2, 3], [2, 3], 'caqui'),
+  'caqui seis regulares': caqui(15, ate(6)),
+  'caqui alternado': caqui(15, [1, 3, 5], [1, 3, 5]),
+  'caqui divisa parou': caqui(13, ate(4), [1, 2, 4], 'caqui'),
+  'caqui comecou aos 14': caqui(15, [5, 6], [5, 6], 'caqui', false),
+  'caqui quase tudo': caqui(14, ate(5), [2, 3, 4, 5], 'caqui'),
+  'caqui falta uma': caqui(15, ate(6), [1, 2, 3, 5, 6], 'caqui'),
+  'branco recem-chegado': branca(16, 0, [], [], null, 0, false),
+  'branco trouxe a excelencia': branca(17, 1, ate(2), ate(2), 'caqui'),
+  'branco amigo e guia': branca(19, 3, [1, 6]),
+  'branco so servico': branca(21, 5, [], [], 'branca'),
+  'branco avaliacao negativa': branca(22, 6, ate(4), ate(3)),
+  'branco servico interrompido': branca(23, 3, [1, 2, 4], [1, 4]),
+  'branco sem batismo': branca(17, 1, ate(6), ate(6), 'caqui', 0, false),
+  'branco lider sem avancadas': branca(19, 3, ate(6), [], null, 1),
+  'branco lider com falha': branca(20, 4, ate(6), [1, 2, 3, 5], null, 1),
+  'branco lider reprovado': branca(22, 6, ate(6), ate(6), null, 1),
+  'branco master novo': branca(20, 4, ate(6), ate(6), 'caqui', 2),
+  'branco avancado negativo': branca(27, 11, ate(6), ate(6), null, 3),
+});
+BASICAS.forEach((t, i) => Object.assign(t, { grupo: 'Tarefa', n: i + 1, de: BASICAS.length }));
+DESAFIOS.forEach((t, i) => Object.assign(t, { grupo: 'Desafio', n: i + 1, de: DESAFIOS.length }));
+export const TAREFAS = [...BASICAS, ...DESAFIOS];
 
 export const TUTORIAL = {
   id: 'tutorial', branca: false, lenco: null, itens: 3, bandeja: ['d1', 'batismo', 'nomeC', 'nomeB'],
