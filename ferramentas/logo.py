@@ -27,7 +27,7 @@ def peca(dados):
     fora = cv2.dilate(a.astype(np.uint8), el(7)) > 0          # a borda cresce para fora: a letra não emagrece
     cheia = np.zeros_like(im); cheia[fora] = (*aro, 255); cheia[a] = im[a]
     if material == 'pano':
-        cor = pano(fora, fora & ~nd.binary_erosion(fora, el(11).astype(bool)), K * 1.15, 5, (240, 200, 0), aro)
+        cor = pano(fora, fora & ~nd.binary_erosion(fora, el(11).astype(bool)), K * 1.15, 5, (240, 200, 0), aro, vinco=1)
         return acabar(cor, fora, dict(alt=4, turvo=3, forca=.55), K * 1.6, R)
     r = patch(cheia, K * FIO, semente=7, aro=3.6, cheio=True, volume=4)
     return acabar(*r[:2], dict(alt=3.4, turvo=2.6, forca=.55), K * 1.6, R)

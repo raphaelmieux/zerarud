@@ -142,18 +142,21 @@ PANO, VIES = (240, 200, 0), {'lenco-lider': (229, 39, 19), 'lenco-desbravador': 
 ALTURA_LENCO = 800                                  # o resto fica atrás da bandeja
 
 
-def pano(m, v, u, semente, cor_pano, cor_vies):
-    """Uma dobra de tecido: 'm' é a dobra inteira e 'v' a parte coberta pelo viés. Devolve a cor já iluminada."""
+def pano(m, v, u, semente, cor_pano, cor_vies, vinco=0):
+    """Uma dobra de tecido: 'm' é a dobra inteira e 'v' a parte coberta pelo viés. Devolve a cor já iluminada.
+    'vinco' em 0 é tecido bem passado; em 1, franzido (só a letra A do logo usa)."""
     H, W = m.shape; q = 4
     dentro = nd.distance_transform_edt(m)
-    # vincos: ruído largo esticado no sentido da dobra
-    d4 = dentro[::q, ::q]
-    ang = direcao(d4, 9 * u / q) + np.pi / 2
-    f = fios(ang, 9.5 * u / q, 6, semente)
-    f = suave(cv2.resize(f.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC), 1.2 * u)
+    # vincos (opcionais): ruído largo esticado no sentido da dobra
+    f = np.zeros((H, W), np.float32)
+    if vinco:
+        d4 = dentro[::q, ::q]
+        ang = direcao(d4, 9 * u / q) + np.pi / 2
+        f = fios(ang, 9.5 * u / q, 6, semente)
+        f = suave(cv2.resize(f.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC), 1.2 * u)
     larg = max(np.percentile(dentro[m], 97), 1)
     curvo = np.sqrt(np.clip(1 - (1 - np.clip(dentro / larg, 0, 1)) ** 2, 0, 1)) * larg * .34
-    n, dif = luz(suave(curvo, 1.5 * u) + f * 1.0 * u, 1.)
+    n, dif = luz(suave(curvo, (1.5 if vinco else 7) * u) + f * 1.0 * u, 1. if vinco else .8)
     yy, xx = np.mgrid[0:H, 0:W] / u
     trama = np.sin((xx + yy) * 2 * np.pi / 1.9) * .6 + np.sin((xx - yy) * 2 * np.pi / .95) * .25 + suave(np.random.default_rng(semente).normal(size=(H, W)), .5 * u) * .9
     lum = .46 + .87 * dif + .036 * trama

@@ -26,6 +26,7 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 - `js/nuvem.js`, `js/backup.js`, `js/config.js`: salvamento no Google Drive. Usa o mesmo cadastro do Quiz de Classe no Google
 - `img/*.svg`: as artes originais, em cores chapadas
 - `img/pecas/`: as mesmas artes bordadas ou esmaltadas, que são as que aparecem no jogo
+- `ferramentas/trama.py`: gera a trama de tecido das camisas
 - `ferramentas/arte.py`: gera `img/pecas/` a partir dos SVGs, incluindo os lenços. `ferramentas/logo.py` monta o logo, com letras na fonte Inter (SIL OFL)
 - `audio/`: três marchas originais geradas com o ElevenLabs Music
 - `sw.js`: cópia para funcionar sem internet. Ao criar arquivo novo, inclua na lista e aumente o número em `CACHE`.

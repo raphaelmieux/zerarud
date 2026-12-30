@@ -23,6 +23,7 @@ function medir() {
   ox = (w - LARGURA * escala) / 2;
   palco.style.transform = `translate(${ox}px,0) scale(${escala})`;
   palco.classList.toggle('compacto', compacto);
+  palco.style.setProperty('--escala', escala); // a trama do tecido fica do mesmo tamanho em qualquer tela
   document.documentElement.style.setProperty('--col', `${Math.max(56, Math.min(116, ox + 128 * escala - 12))}px`);
   if (jogo) desenhar();
 }

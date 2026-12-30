@@ -18,7 +18,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;mar
 .arte{position:absolute;left:0;top:0;width:2020px;height:1180px}
 #bandeja{left:120px;top:700px;width:1780px;height:480px}
 #feltro{position:absolute;left:120px;top:1179px;width:1780px;height:2400px;background:linear-gradient(90deg,#42210b 5.5px,#754c24 0 11px,#0c3526 0 16.5px,#42210b 0 22px,#754c24 0 27.5px,#42210b 0 33px,#0c3526 0 1747px,#42210b 0 1752.5px,#754c24 0 1758px,#42210b 0 1763.5px,#0c3526 0 1769px,#754c24 0 1774.5px,#42210b 0)}
-#sarja{position:absolute;left:-1500px;top:0;width:5020px;height:1180px;background:url(../img/pecas/sarja.webp) 0 0/170px}
+#sarja{position:absolute;left:-1500px;top:0;width:5020px;height:1180px;background:url(../img/pecas/sarja.webp) 0 0/calc(128px/var(--escala,1))}
 #pano{position:absolute;left:153px;top:733px;width:1714px;height:2400px;background:url(../img/pecas/feltro.webp) 0 0/300px;box-shadow:inset 0 14px 26px #0007}
 #itens,#lugares,#lencos{position:absolute;left:0;top:0}
 .item,.lenco,.lugar{position:absolute;left:0;top:0;padding:0;background:none;transform-origin:0 0}
@@ -74,9 +74,13 @@ body:not(.em-jogo) #prancheta,body.no-tutorial :is(#prancheta,#b-tarefa,#relogio
 .pe .grande{font-size:20px;padding:.5em .7em .55em;flex:1 1 auto}
 .pe .bt{flex:0 0 48px;margin-left:auto}
 
+/* Xadrez gingham das duas camisas, levemente inclinado, no início e nos ajustes */
+#inicio,#ajustes{background:#fff;overflow:hidden}
+#inicio::before,#ajustes::before{--q:clamp(26px,6.4vh,54px);content:"";position:absolute;z-index:-1;inset:-40vmax;transform:rotate(-7deg);background:url(../img/pecas/sarja.webp) 0 0/128px,repeating-linear-gradient(90deg,#c08d5c8c 0 var(--q),#0000 0 calc(var(--q)*2)),repeating-linear-gradient(#c08d5c8c 0 var(--q),#0000 0 calc(var(--q)*2)),#fffdf9}
+
 /* Início */
 .tela{position:absolute;inset:0;z-index:10}
-#inicio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,4vh,44px);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--caqui) url(../img/pecas/sarja.webp) 0 0/110px}
+#inicio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,4vh,44px);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));}
 #inicio h1{display:flex;justify-content:center;width:100%}
 #inicio h1 img{display:block;width:min(92vw,168vh,1300px);height:auto}
 .quadro{background:url(../img/pecas/feltro.webp) 0 0/220px,var(--feltro);color:#fff;border:clamp(8px,1.6vh,14px) solid var(--madeira);outline:3px solid var(--marrom);outline-offset:-3px;border-radius:6px;box-shadow:inset 0 6px 16px #0008,0 6px 14px #0005;padding:clamp(10px,3vh,28px) clamp(16px,2.4vw,34px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,3vw,40px);width:min(940px,100%)}
@@ -98,7 +102,7 @@ body:not(.em-jogo) #prancheta,body.no-tutorial :is(#prancheta,#b-tarefa,#relogio
 .util .bt{flex-direction:row;gap:8px;min-width:104px;min-height:44px;padding:5px 14px;font-size:14px}
 
 /* Ajustes */
-#ajustes{background:url(../img/pecas/feltro.webp) 0 0/220px,var(--feltro);color:#fff;display:flex;flex-direction:column}
+#ajustes{color:#fff;display:flex;flex-direction:column}
 .blocos{flex:1;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-content:start;padding:16px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
 .blocos section{background:#fffdf6;color:var(--marrom);border-radius:14px;padding:16px 18px}
 .blocos h3{font-size:23px;margin-bottom:8px}
