@@ -39,6 +39,7 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 - `img/*.svg`: as artes originais, em cores chapadas
 - `img/pecas/`: as mesmas artes bordadas ou esmaltadas, que são as que aparecem no jogo
 - `ferramentas/trama.py`: gera a trama de tecido das camisas
+- `ferramentas/favicon.py`: gera o favicon, só com o E do logo. `ferramentas/capa.html` é a imagem que acompanha o link (fotografada em 1200 x 630 para `icons/capa.jpg`)
 - `ferramentas/camisa.py`: gera as mangas e os bolsos, como peças costuradas sobre a camisa
 - `ferramentas/arte.py`: gera `img/pecas/` a partir dos SVGs, incluindo os lenços. `ferramentas/logo.py` monta o logo, com letras na fonte Inter (SIL OFL)
 - `audio/`: três marchas originais geradas com o ElevenLabs Music
