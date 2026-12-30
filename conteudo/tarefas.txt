@@ -1,124 +1,117 @@
 # Textos das tarefas do Zera RUD
-#
-# Cada bloco começa com o nome da tela entre colchetes. Não mude o nome entre colchetes.
-# Troque à vontade o que vem depois de "título:" e "texto:". O texto pode ocupar várias linhas.
-# Linhas que começam com # são ignoradas pelo jogo.
-#
-# ATENÇÃO: estes textos são PROVISÓRIOS, escritos só para testar o jogo.
 
 [caqui simples]
 título: Sem classes
-texto: Uniforme caqui. O desbravador é batizado e ainda não foi investido em nenhuma classe.
+texto: Desbravador batizado que ainda não foi investido em nenhuma classe.
 
 [caqui 10A]
 título: Amigo
-texto: Uniforme caqui. O desbravador é batizado e concluiu a classe de Amigo, mas nenhuma avançada.
+texto: Desbravador batizado que concluiu a classe de Amigo, mas nenhuma avançada.
 
 [caqui 10AN]
 título: Amigo da Natureza
-texto: Uniforme caqui. O desbravador é batizado e concluiu a classe de Amigo e a avançada de Amigo da Natureza.
+texto: Desbravador batizado que concluiu a classe de Amigo e a de Amigo da Natureza.
 
 [caqui 11C]
 título: Companheiro
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza.
 
 [caqui 11CE]
 título: Companheiro de Excursionismo
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
 
 [caqui 12Q]
 título: Pesquisador
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Também recebeu a barreta de excelência.
 
 [caqui 12QCB]
 título: Pesquisador de Campo e Bosque
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
 
 [caqui 13P]
 título: Pioneiro
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Também recebeu a barreta de excelência.
 
 [caqui 13PNF]
 título: Pioneiro de Novas Fronteiras
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
 
 [caqui 14E]
 título: Excursionista
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Também recebeu a barreta de excelência.
 
 [caqui 14EM]
 título: Excursionista na Mata
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
 
 [caqui 15G]
 título: Guia
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Também recebeu a barreta de excelência.
 
 [caqui 15GE]
 título: Guia de Exploração
-texto: Uniforme caqui. O desbravador é batizado e concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Também recebeu a barreta de excelência.
+texto: Desbravador batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Também recebeu a barreta de excelência.
 
 [branco simples]
 título: Sem classes
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e ainda não foi investido em nenhuma classe. Ainda não é Líder investido.
+texto: Aspirante a Líder batizado que ainda não foi investido em nenhuma classe.
 
 [branco 10A]
 título: Amigo
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu a classe de Amigo, mas nenhuma avançada. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu a classe de Amigo, mas nenhuma avançada.
 
 [branco 10AN]
 título: Amigo da Natureza
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu a classe de Amigo e a avançada de Amigo da Natureza. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu a classe de Amigo e a de Amigo da Natureza.
 
 [branco 11C]
 título: Companheiro
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Companheiro e a avançada de Amigo da Natureza.
 
 [branco 11CE]
 título: Companheiro de Excursionismo
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo.
 
 [branco 12Q]
 título: Pesquisador
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Companheiro de Excursionismo. Ainda não é Líder investido.
 
 [branco 12QCB]
 título: Pesquisador de Campo e Bosque
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
 
 [branco 13P]
 título: Pioneiro
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pesquisador de Campo e Bosque. Ainda não é Líder investido.
 
 [branco 13PNF]
 título: Pioneiro de Novas Fronteiras
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que batizado e concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
 
 [branco 14E]
 título: Excursionista
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Pioneiro de Novas Fronteiras. Ainda não é Líder investido.
 
 [branco 14EM]
 título: Excursionista na Mata
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Ainda não é Líder investido.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Ainda não é Líder investido.
 
 [branco 15G]
 título: Guia
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Ainda não é Líder investido. Também recebeu a barreta de excelência.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Ainda não é Líder investido. Também recebeu a barreta de excelência.
 
 [branco 15GE]
 título: Guia de Exploração
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Ainda não é Líder investido. Também recebeu a barreta de excelência.
+texto:  Aspirante a Líder batizado que concluiu as classes regulares de Amigo até Guia e as avançadas até Guia de Exploração. Ainda não é Líder investido. Também recebeu a barreta de excelência.
 
 [branco L]
 título: Líder
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu todas as classes regulares e avançadas. Também recebeu a barreta de excelência e já foi investido até Líder.
+texto: Líder investido completo e excelente.
 
 [branco LM]
 título: Líder Máster
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu todas as classes regulares e avançadas. Também recebeu a barreta de excelência e já foi investido até Líder Máster.
+texto: Líder Máster investido completo e excelente.
 
 [branco LMAV]
 título: Líder Máster Avançado
-texto: Uniforme branco. Quem veste é da diretoria do clube, tem cargo e tempo de serviço, é batizado e concluiu todas as classes regulares e avançadas. Também recebeu a barreta de excelência e já foi investido até Líder Máster Avançado.
-
+texto: Líder Máster Avançado investido completo e excelente.
