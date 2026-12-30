@@ -4,7 +4,7 @@
 Uso: python3 ferramentas/arte.py [nome ...]      (precisa de numpy, scipy, opencv, pillow, node e playwright)
 As cores e as medidas vêm do SVG. Cada imagem sai com MARGEM unidades de sobra em volta, para a sombra.
 """
-import glob, os, subprocess, sys, tempfile
+import glob, os, re, subprocess, sys, tempfile
 import cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -70,14 +70,14 @@ def direcao(d, s):
     return np.arctan2(q, c) / 2
 
 
-def patch(rgba, u, semente=1, aro=3.1):
+def patch(rgba, u, semente=1, aro=3.1, cheio=False, volume=1.9):
     a, lab, pal = rotulos(rgba)
     d, fora = borda(lab), nd.distance_transform_edt(a)
     cor = pal[np.maximum(lab, 0)]
     # largura local de cada cor: estreito vira ponto cheio, largo vira enchimento reto
-    largo = suave(nd.grey_dilation(np.minimum(d, 9 * u)[::4, ::4], size=(int(3 * u),) * 2).repeat(4, 0).repeat(4, 1)[:a.shape[0], :a.shape[1]], u) > 6.2 * u
+    largo = suave(nd.grey_dilation(np.minimum(d, 9 * u)[::4, ::4], size=(int(3 * u),) * 2).repeat(4, 0).repeat(4, 1)[:a.shape[0], :a.shape[1]], u) > (1e9 if cheio else 6.2 * u)
     fixo = np.radians(np.array([18, -24, 62, -58, 38, -8])[np.maximum(lab, 0) % 6])
-    ang = np.where(largo, fixo, direcao(d, 1.6 * u))
+    ang = np.where(largo, fixo, direcao(d, (5 if cheio else 1.6) * u))
     sarja = np.isin(lab, [i for i, c in enumerate(pal) if min(np.abs(c - np.array(t)).sum() for t in SARJA) < 12]) & (d > .1 * u)
     # borda costurada (overloque): fios em pé, na cor da beirada
     no_aro = a & (fora < aro * u)
@@ -90,7 +90,7 @@ def patch(rgba, u, semente=1, aro=3.1):
     trama = np.sin((xx + yy * .9) * 2 * np.pi / 1.7) * .75 + np.sin((xx - yy) * 2 * np.pi / .85) * .3
     tec = sarja & ~no_aro
     f = np.where(tec, trama, f)
-    alto = np.where(tec, 0, np.sqrt(np.clip(np.minimum(d, 1.9 * u) / (1.9 * u), 0, 1)) * 1.15 * u)
+    alto = np.where(tec, 0, np.sqrt(np.clip(np.minimum(d, volume * u) / (volume * u), 0, 1)) * (.6 * volume) * u)
     x = np.clip(fora / max(aro * u, 1e-3), 0, 1)
     alto = np.where(no_aro, np.sqrt(np.clip(1 - (2 * x - 1) ** 2, 0, 1)) * 1.75 * u, alto)
     h = suave(alto, .22 * u) + f * np.where(tec, .055, .12) * u
@@ -138,15 +138,77 @@ def pin(rgba, u, metal=OURO, metais=(), aro=1.9, filete=.55, brilho=1.):
     return out, a, dict(alt=2.3, turvo=1.9, forca=.55)
 
 
-def tecido(rgba, u):
-    """Lenço: sarja com volume leve nas dobras; as cores do desenho já fazem a luz."""
-    a, lab, pal = rotulos(rgba)
-    d, fora = borda(lab), nd.distance_transform_edt(a)
-    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] / u
-    trama = np.sin((xx + yy * .9) * 2 * np.pi / 3.4) * .7 + np.sin((xx - yy) * 2 * np.pi / 1.7) * .25
-    _, dif = luz(suave(np.sqrt(np.clip(fora / (9 * u), 0, 1)) * 4 * u, 1.5 * u) + suave(np.sqrt(np.clip(d / (3 * u), 0, 1)) * .8 * u, .5 * u), 1.)
-    lum = .52 + .78 * dif + .05 * trama
-    return pal[np.maximum(lab, 0)] * lum[..., None], a, dict(alt=5, turvo=5, forca=.35)
+PANO, VIES = (240, 200, 0), {'lenco-lider': (229, 39, 19), 'lenco-desbravador': (240, 200, 0)}
+ALTURA_LENCO = 800                                  # o resto fica atrás da bandeja
+
+
+def pano(m, v, u, semente, cor_pano, cor_vies):
+    """Uma dobra de tecido: 'm' é a dobra inteira e 'v' a parte coberta pelo viés. Devolve a cor já iluminada."""
+    H, W = m.shape; q = 4
+    dentro = nd.distance_transform_edt(m)
+    # vincos: ruído largo esticado no sentido da dobra
+    d4 = dentro[::q, ::q]
+    ang = direcao(d4, 9 * u / q) + np.pi / 2
+    f = fios(ang, 9.5 * u / q, 6, semente)
+    f = suave(cv2.resize(f.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC), 1.2 * u)
+    larg = max(np.percentile(dentro[m], 97), 1)
+    curvo = np.sqrt(np.clip(1 - (1 - np.clip(dentro / larg, 0, 1)) ** 2, 0, 1)) * larg * .34
+    n, dif = luz(suave(curvo, 1.5 * u) + f * 1.0 * u, 1.)
+    yy, xx = np.mgrid[0:H, 0:W] / u
+    trama = np.sin((xx + yy) * 2 * np.pi / 1.9) * .6 + np.sin((xx - yy) * 2 * np.pi / .95) * .25 + suave(np.random.default_rng(semente).normal(size=(H, W)), .5 * u) * .9
+    lum = .46 + .87 * dif + .036 * trama
+    # viés: fita dobrada, mais alta que o pano, com trama atravessada e costura junto à beirada de dentro
+    dv, dp = nd.distance_transform_edt(v), nd.distance_transform_edt(~v)
+    lv = max(np.percentile(dv[v], 90), 1) if v.any() else 1
+    hv = np.sqrt(np.clip(1 - (1 - np.clip(dv / lv, 0, 1)) ** 2, 0, 1)) * 2.4 * u
+    _, dif_v = luz(suave(hv, .5 * u) + f * .35 * u, 1.)
+    lum_v = .47 + .85 * dif_v + .035 * np.sin((xx - yy * 1.6) * 2 * np.pi / 2.1)
+    miolo = m & ~v
+    ate_pano = nd.distance_transform_edt(~miolo)
+    gy, gx = np.gradient(suave(ate_pano, 2 * u)); s = xx * -gy + yy * gx      # caminho ao longo da fita
+    linha = v & (np.abs(ate_pano - 1.9 * u) < .55 * u)
+    lum_v = np.where(linha, lum_v * np.where(np.sin(s * 2 * np.pi / 5.2) > -.35, 1.17, .72), lum_v)
+    lum = np.where(v, lum_v, lum * (1 - .34 * np.exp(-dp / (1.5 * u))))
+    lum *= 1 - .22 * np.exp(-dentro / (.7 * u))
+    base = np.where(v[..., None], np.array(cor_vies, float), np.array(cor_pano, float))
+    return base * np.clip(lum, .05, 1.5)[..., None] ** np.array([.72, 1.06, 1.2])
+
+
+def lenco(nome, u=3):
+    """Monta o lenço dobra por dobra, na ordem do desenho, e prende com o pin esmaltado."""
+    s = open(os.path.join(RAIZ, 'img', nome + '.svg'), encoding='utf8').read()
+    estilo = re.search(r'<style>.*?</style>', s, re.S)[0]
+    formas = re.findall(r'<(?:path|polygon|rect)\b[^>]*?/>', s)
+    formas = [f for f in formas if 'cls-1"' not in f or 'fill: none' not in estilo.split('.cls-1 {')[1][:30]]
+    folha = lambda miolo: f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802.2 {ALTURA_LENCO}">{estilo}{miolo}</svg>'
+    with tempfile.TemporaryDirectory() as t:
+        for i in range(24): open(f'{t}/{i:02}.svg', 'w').write(folha(formas[i]))
+        open(f'{t}/no.svg', 'w').write(folha(''.join(formas[24:])))
+        im = rasterizar(sorted(glob.glob(t + '/*.svg')), u)
+    H, W = im['no'].shape[:2]
+    cor, tudo = np.zeros((H, W, 3)), np.zeros((H, W), bool)
+    for k in range(12):
+        v, m = im[f'{2 * k:02}'][..., 3] > 127, im[f'{2 * k + 1:02}'][..., 3] > 127
+        m = nd.binary_closing(m | v, iterations=3) | m | v; v = m & ~nd.binary_opening(im[f'{2 * k + 1:02}'][..., 3] > 127, iterations=1)
+        if m.sum() < 200: continue
+        sombra = suave(np.roll(m, (int(3 * u), int(1.5 * u)), (0, 1)).astype(np.float32), 5 * u)
+        cor *= (1 - .55 * sombra)[..., None]
+        cor = np.where(m[..., None], pano(m, v, u, k + 1, PANO, VIES[nome]), cor); tudo |= m
+    base = acabar(cor, tudo, dict(alt=4, turvo=4.5, forca=.42), u, 1.6)
+    # o nó, embaixo do pin, fica mais escuro
+    no = im['no']; mn = no[..., 3] > 127
+    sob = suave(np.roll(mn, int(5 * u), 0).astype(np.float32), 4 * u) * .55 * tudo
+    esc = Image.fromarray((cv2.resize(sob, base.size, interpolation=cv2.INTER_AREA) * 255).astype(np.uint8))
+    base.alpha_composite(Image.merge('RGBA', [Image.new('L', base.size, c) for c in (40, 22, 0)] + [esc]))
+    e = 2.6                                         # o pin é maior que os da bandeja: relevo mais largo
+    alta = cv2.resize(no, None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST)
+    metais = [(176, 151, 0)] if nome == 'lenco-lider' else [(255, 211, 0)]
+    ys, xs = np.nonzero(alta[..., 3] > 127); f = 40; y0, x0 = ys.min() - f, xs.min() - f
+    y0 -= y0 % 16; x0 -= x0 % 16
+    rec = alta[y0:ys.max() + 90, x0:xs.max() + 90]
+    joia = acabar(*pin(rec, 2 * u * e / 2, metais=metais, filete=0, aro=1.5), u * e, 3.2)
+    base.alpha_composite(joia, (round(x0 / 3.2), round(y0 / 3.2)))
+    return base
 
 
 def acabar(out, a, s, u, reduz=2):
@@ -180,14 +242,15 @@ def opcoes(n):
 
 def main():
     quer = set(sys.argv[1:]); sai = os.path.join(RAIZ, 'img/pecas'); os.makedirs(sai, exist_ok=True)
-    LENCOS = ['lenco-*']
-    for grupo, u, reduz in ((PINS, 12, 2.4), (PATCHES, 6, 2.4), (LENCOS, 2, 1.6)):
+    for grupo, u, reduz in ((PINS, 12, 2.4), (PATCHES, 6, 2.4)):
         arqs = sorted(f for g in grupo for f in glob.glob(os.path.join(RAIZ, 'img', g + '.svg')) if not quer or os.path.basename(f)[:-4] in quer)
         if not arqs: continue
         for n, im in sorted(rasterizar(arqs, u).items()):
-            r = pin(im, u, **opcoes(n)) if grupo is PINS else tecido(im, u) if grupo is LENCOS else patch(im, u, semente=len(n), aro=2.6 if n.startswith('divisa') or n.startswith('globo') else 3.1)
+            r = pin(im, u, **opcoes(n)) if grupo is PINS else patch(im, u, semente=len(n), aro=2.6 if n.startswith('divisa') or n.startswith('globo') else 3.1)
             acabar(*r, u, reduz).save(os.path.join(sai, n + '.webp'), quality=86, method=6)
             print(n)
+    for n in VIES:
+        if not quer or n in quer: lenco(n).save(os.path.join(sai, n + '.webp'), quality=86, method=6); print(n)
 
 
 if __name__ == '__main__':
