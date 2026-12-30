@@ -1,24 +1,35 @@
-// Efeitos curtos feitos na hora pelo navegador e as trilhas de fanfarra, em laço.
+// Efeitos em trompete e as trilhas de fanfarra, em laço.
 let ctx, mudo = false, volEfeitos = 1;
 const audio = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); return ctx; };
 // v: de 0 (sem som) a 10; 5 é o normal. A curva acompanha o ouvido.
 const curva = (v) => (v / 5) ** 1.32;
 
-function nota(f, t, d, tipo = 'triangle', v = .16) {
-  const o = ctx.createOscillator(), g = ctx.createGain(), i = ctx.currentTime + t;
-  o.type = tipo; o.frequency.value = f;
-  g.gain.setValueAtTime(v * volEfeitos, i); g.gain.exponentialRampToValueAtTime(.0001, i + d);
-  o.connect(g).connect(ctx.destination); o.start(i); o.stop(i + d);
+// ---------- efeitos: os arquivos de audio/efeitos/, baixados logo e preparados no primeiro toque
+const EFEITOS = ['pega', 'encaixa', 'volta', 'papel', 'errado', 'certo'], ALTURA_EFEITOS = .8;
+const baixar = (n) => fetch(`audio/efeitos/${n}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+const arquivos = Object.fromEntries(EFEITOS.map((n) => [n, baixar(n)])), prontos = {}, preparo = {};
+let saida;
+function preparar(n) {
+  return preparo[n] ||= (async () => {
+    const a = await arquivos[n];
+    if (a) prontos[n] = await ctx.decodeAudioData(a); else { arquivos[n] = baixar(n); preparo[n] = null; } // falhou: tenta de novo na próxima
+  })().catch(() => {});
 }
-const SONS = {
-  pega: () => nota(420, 0, .06), encaixa: () => { nota(300, 0, .07); nota(620, .04, .1); }, volta: () => nota(210, 0, .12),
-  papel: () => { nota(180, 0, .05); nota(260, .05, .05); },
-  errado: () => { nota(190, 0, .2, 'square', .07); nota(140, .16, .3, 'square', .07); },
-  certo: () => [523, 659, 784, 1047].forEach((f, i) => nota(f, i * .11, .3)),
-};
+function soar(n) {
+  if (!saida) { // segura os picos quando o volume está no máximo
+    saida = ctx.createDynamicsCompressor(); Object.assign(saida.threshold, { value: -3 }); saida.ratio.value = 20; saida.attack.value = .001; saida.connect(ctx.destination);
+  }
+  const f = ctx.createBufferSource(), g = ctx.createGain();
+  f.buffer = prontos[n]; g.gain.value = ALTURA_EFEITOS * volEfeitos; f.connect(g).connect(saida); f.start();
+}
 export function tocar(nome) {
   if (mudo || !volEfeitos) return;
-  try { audio(); SONS[nome](); } catch { /* sem áudio */ }
+  try {
+    audio();
+    if (prontos[nome]) return soar(nome);
+    const pedido = performance.now(); // ainda preparando: só toca se não atrasar
+    preparar(nome).then(() => { if (prontos[nome] && !mudo && performance.now() - pedido < 300) soar(nome); }).catch(() => {});
+  } catch { /* sem áudio */ }
 }
 
 // ---------- trilhas
@@ -70,6 +81,6 @@ export function ajustar({ mudo: m, efeitos, musica: v, trilha }) {
   if (tocando) { tocando.volume.gain.cancelScheduledValues(ctx.currentTime); tocando.volume.gain.setTargetAtTime(ALTURA * volMusica, ctx.currentTime, .05); }
   musica();
 }
-export const liberar = () => { podeTocar = true; };
+export const liberar = () => { podeTocar = true; try { audio(); EFEITOS.forEach(preparar); } catch { /* sem áudio */ } };
 export const trilhaAtual = () => (tocando ? tocando.n + 1 : 0);
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
