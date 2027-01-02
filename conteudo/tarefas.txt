@@ -22,7 +22,7 @@ texto: Desbravador de 11 anos, batizado, que concluiu as classes regulares de Am
 
 [caqui 11CE]
 título: Companheiro de Excursionismo
-texto: Desbravador de 11 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Fez tudo em dois anos seguidos e recebeu a barreta de excelência.
+texto: Desbravador de 11 anos, batizado, que concluiu as classes regulares de Amigo até Companheiro e as avançadas até Companheiro de Excursionismo. Fez tudo em dois anos seguidos e recebeu a barreta de excelência. É o secretário da unidade.
 
 [caqui 12Q]
 título: Pesquisador
@@ -30,7 +30,7 @@ texto: Desbravador de 12 anos, batizado, que concluiu as classes regulares de Am
 
 [caqui 12QCB]
 título: Pesquisador de Campo e Bosque
-texto: Desbravador de 12 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
+texto: Desbravador de 12 anos, batizado, que concluiu as classes regulares de Amigo até Pesquisador e as avançadas até Pesquisador de Campo e Bosque. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência. É o tesoureiro da unidade.
 
 [caqui 13P]
 título: Pioneiro
@@ -38,7 +38,7 @@ texto: Desbravador de 13 anos, batizado, que concluiu as classes regulares de Am
 
 [caqui 13PNF]
 título: Pioneiro de Novas Fronteiras
-texto: Desbravador de 13 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
+texto: Desbravador de 13 anos, batizado, que concluiu as classes regulares de Amigo até Pioneiro e as avançadas até Pioneiro de Novas Fronteiras. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência. É o capitão da unidade.
 
 [caqui 14E]
 título: Excursionista
@@ -46,11 +46,11 @@ texto: Desbravador de 14 anos, batizado, que concluiu as classes regulares de Am
 
 [caqui 14EM]
 título: Excursionista na Mata
-texto: Desbravador de 14 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
+texto: Desbravador de 14 anos, batizado, que concluiu as classes regulares de Amigo até Excursionista e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência. É o almoxarife da unidade.
 
 [caqui 15G]
 título: Guia
-texto: Desbravador de 15 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência.
+texto: Desbravador de 15 anos, batizado, que concluiu as classes regulares de Amigo até Guia e as avançadas até Excursionista na Mata. Fez uma classe por ano, sem parar, e recebeu a barreta de excelência. É o capitão da unidade.
 
 [caqui 15GE]
 título: Guia de Exploração
@@ -141,7 +141,7 @@ texto: Desbravador de 12 anos, batizado. Tem as regulares de Amigo, Companheiro 
 
 [caqui ano parado]
 título: Sem pressa
-texto: Desbravadora de 12 anos, batizada. Concluiu Amigo e Amigo da Natureza aos 10 anos. Aos 11 não concluiu nada. Aos 12, terminou Companheiro e Companheiro de Excursionismo.
+texto: Desbravadora de 12 anos, batizada. Concluiu Amigo e Amigo da Natureza aos 10 anos. Aos 11 não concluiu nada. Aos 12, terminou Companheiro e Companheiro de Excursionismo. É a secretária da unidade.
 
 [caqui comecou aos 11]
 título: Começou aos 11
@@ -149,11 +149,11 @@ texto: Desbravador de 12 anos, batizado. Entrou no clube aos 11 e fez Companheir
 
 [caqui seis regulares]
 título: Só as regulares
-texto: Desbravadora de 15 anos, batizada. Concluiu as seis classes regulares, uma por ano, mas nunca terminou uma avançada.
+texto: Desbravadora de 15 anos, batizada. Concluiu as seis classes regulares, uma por ano, mas nunca terminou uma avançada. É a capitã da unidade.
 
 [caqui alternado]
 título: Ano sim, ano não
-texto: Desbravador de 15 anos, batizado. Fez Amigo aos 10, Pesquisador aos 12 e Excursionista aos 14, cada uma com a sua avançada. Nos outros anos não concluiu nenhuma classe.
+texto: Desbravador de 15 anos, batizado. Fez Amigo aos 10, Pesquisador aos 12 e Excursionista aos 14, cada uma com a sua avançada. Nos outros anos não concluiu nenhuma classe. É o almoxarife da unidade.
 
 [caqui divisa parou]
 título: Quatro classes, três avançadas
@@ -161,15 +161,15 @@ texto: Desbravadora de 13 anos, batizada. Fez uma classe regular por ano, de Ami
 
 [caqui comecou aos 14]
 título: Chegou no fim
-texto: Desbravador de 15 anos, não batizado. Entrou no clube aos 14 e fez Excursionista com a avançada. Aos 15, fez Guia, também com a avançada.
+texto: Desbravador de 15 anos, não batizado. Entrou no clube aos 14 e fez Excursionista com a avançada. Aos 15, fez Guia, também com a avançada. É o tesoureiro da unidade.
 
 [caqui quase tudo]
 título: Quatro avançadas
-texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista. Aos 10 não terminou a avançada, mas depois disso concluiu todas no mesmo ano da regular.
+texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista. Aos 10 não terminou a avançada, mas depois disso concluiu todas no mesmo ano da regular. É a capitã da unidade.
 
 [caqui falta uma]
 título: Falta uma
-texto: Desbravador de 15 anos, batizado. Fez uma classe regular por ano, de Amigo a Guia, cada uma com a avançada no mesmo ano. Só não concluiu a avançada de Pioneiro.
+texto: Desbravador de 15 anos, batizado. Fez uma classe regular por ano, de Amigo a Guia, cada uma com a avançada no mesmo ano. Só não concluiu a avançada de Pioneiro. Já foi secretário da unidade, mas passou o cargo para um colega.
 
 [branco recem-chegado]
 título: Primeira camisa branca
@@ -248,7 +248,7 @@ texto: Jovem de 17 anos, batizado, que usa a camisa branca há 1 ano. Aos 10 fez
 
 [corrigir mangas trocadas]
 título: Mangas trocadas
-texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista, cada uma com a avançada no mesmo ano. Só a avançada de Excursionista ainda não terminou.
+texto: Desbravadora de 14 anos, batizada. Fez uma classe regular por ano, de Amigo a Excursionista, cada uma com a avançada no mesmo ano. Só a avançada de Excursionista ainda não terminou. É a capitã da unidade.
 
 [corrigir nao recebeu]
 título: Não era para tanto
@@ -280,7 +280,7 @@ texto: Desbravadora de 11 anos, batizada no último sábado. Concluiu a classe d
 
 [corrigir uniforme do irmao]
 título: Uniforme do irmão
-texto: Desbravador de 10 anos, batizado. Herdou o uniforme do irmão mais velho. Por enquanto, só concluiu a classe de Amigo.
+texto: Desbravador de 10 anos, batizado. Herdou o uniforme do irmão mais velho, que era o capitão. Por enquanto, só concluiu a classe de Amigo e não tem cargo.
 
 [corrigir costurou de cabeca]
 título: Costurou de cabeça
@@ -288,7 +288,7 @@ texto: Desbravadora de 11 anos, batizada. Concluiu Amigo e Companheiro. Das avan
 
 [corrigir excelencia esquecida]
 título: Excelência esquecida
-texto: Desbravador de 11 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a sua avançada no mesmo ano.
+texto: Desbravador de 11 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a sua avançada no mesmo ano. É o secretário da unidade.
 
 [corrigir globo de outra camisa]
 título: Globo de outra camisa
@@ -300,7 +300,7 @@ texto: Desbravador de 12 anos, batizado. Concluiu Amigo, Companheiro e Pesquisad
 
 [corrigir ajudante da secretaria]
 título: Ajudante da secretaria
-texto: Desbravadora de 13 anos, não batizada. Entrou no clube este ano e concluiu Pioneiro, sem a avançada. Às vezes ajuda na secretaria do clube.
+texto: Desbravadora de 13 anos, não batizada. Entrou no clube este ano e concluiu Pioneiro, sem a avançada. Às vezes ajuda na secretaria do clube, mas não foi designada para nenhum cargo na unidade.
 
 [corrigir barreta misturada]
 título: Barreta misturada
@@ -356,7 +356,7 @@ texto: Desbravador de 14 anos, batizado. Tem as regulares de Companheiro, Pesqui
 
 [corrigir engrenou no fim]
 título: Engrenou no fim
-texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Só concluiu as avançadas de Excursionista e de Guia, cada uma no mesmo ano da regular.
+texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Só concluiu as avançadas de Excursionista e de Guia, cada uma no mesmo ano da regular. É a tesoureira da unidade.
 
 [corrigir pin a mais]
 título: Pin a mais
@@ -372,7 +372,7 @@ texto: Desbravador de 11 anos, batizado. Concluiu Amigo e Companheiro, mas nenhu
 
 [corrigir fileira baguncada]
 título: Fileira bagunçada
-texto: Desbravadora de 15 anos, batizada. Tem as seis classes regulares. Das avançadas, só concluiu Amigo da Natureza.
+texto: Desbravadora de 15 anos, batizada. Tem as seis classes regulares. Das avançadas, só concluiu Amigo da Natureza. Foi capitã no ano passado, mas agora não tem cargo na unidade.
 
 [corrigir cade o nome]
 título: Cadê o nome?
@@ -380,7 +380,7 @@ texto: Desbravadora de 11 anos, batizada. Aos 10 fez Amigo e aos 11 fez Companhe
 
 [corrigir chegou aos 12]
 título: Chegou aos 12
-texto: Desbravador de 15 anos, batizado. Entrou no clube aos 12 e fez uma classe regular por ano, de Pesquisador a Guia. Nos dois primeiros anos fez também a avançada. Depois, só a regular.
+texto: Desbravador de 15 anos, batizado. Entrou no clube aos 12 e fez uma classe regular por ano, de Pesquisador a Guia. Nos dois primeiros anos fez também a avançada. Depois, só a regular. É o capitão da unidade.
 
 [corrigir o ano que faltou]
 título: O ano que faltou
@@ -420,7 +420,7 @@ texto: Jovem de 18 anos, batizada, que usa a camisa branca há 1 ano. Aos 14 fez
 
 [corrigir parou e voltou]
 título: Parou e voltou
-texto: Desbravador de 13 anos, batizado. Fez Amigo aos 10, ficou fora aos 11 e voltou para fazer Companheiro aos 12 e Pesquisador aos 13. Terminou cada avançada no mesmo ano da regular.
+texto: Desbravador de 13 anos, batizado. Fez Amigo aos 10, ficou fora aos 11 e voltou para fazer Companheiro aos 12 e Pesquisador aos 13. Terminou cada avançada no mesmo ano da regular. É o secretário da unidade.
 
 [corrigir tarja trocada]
 título: Tarja trocada
@@ -448,7 +448,7 @@ texto: Desbravador de 11 anos, batizado. Concluiu Amigo e Companheiro. Não term
 
 [corrigir caiu na mudanca]
 título: Caiu na mudança
-texto: Desbravadora de 12 anos, batizada. Fez uma classe por ano, de Amigo a Pesquisador, sempre com a avançada no mesmo ano. Algumas peças se perderam na mudança de casa.
+texto: Desbravadora de 12 anos, batizada. Fez uma classe por ano, de Amigo a Pesquisador, sempre com a avançada no mesmo ano. Algumas peças se perderam na mudança de casa. É a almoxarife da unidade.
 
 [corrigir otimismo demais]
 título: Otimismo demais
@@ -460,11 +460,11 @@ texto: Desbravadora de 13 anos, batizada. Fez uma classe regular por ano, de Ami
 
 [corrigir pioneiro pela metade]
 título: Pioneiro pela metade
-texto: Desbravador de 14 anos, batizado. Fez uma classe regular por ano, de Amigo a Excursionista, com a avançada no mesmo ano. Só não terminou a avançada de Pioneiro.
+texto: Desbravador de 14 anos, batizado. Fez uma classe regular por ano, de Amigo a Excursionista, com a avançada no mesmo ano. Só não terminou a avançada de Pioneiro. É o tesoureiro da unidade.
 
 [corrigir falta o batismo]
 título: Falta o batismo
-texto: Desbravadora de 15 anos, não batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano.
+texto: Desbravadora de 15 anos, não batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano. É a capitã da unidade.
 
 [corrigir inicio e fim]
 título: Início e fim
@@ -536,7 +536,7 @@ texto: Líder Máster investida de 22 anos, batizada, que usa a camisa branca h�
 
 [corrigir dois saltos]
 título: Dois saltos
-texto: Desbravador de 14 anos, batizado. Aos 12 fez Pesquisador e aos 14 fez Excursionista, cada uma com a avançada no mesmo ano. Aos 13, não concluiu nenhuma classe.
+texto: Desbravador de 14 anos, batizado. Aos 12 fez Pesquisador e aos 14 fez Excursionista, cada uma com a avançada no mesmo ano. Aos 13, não concluiu nenhuma classe. É o almoxarife da unidade.
 
 [corrigir so a quarta avancada]
 título: Só a quarta avançada
@@ -552,15 +552,15 @@ texto: Desbravador de 12 anos, batizado. Fez Amigo com a avançada aos 10. Ficou
 
 [corrigir so a primeira]
 título: Só a primeira
-texto: Desbravadora de 13 anos, batizada. Concluiu as regulares de Amigo a Pioneiro. Das avançadas, só terminou Amigo da Natureza.
+texto: Desbravadora de 13 anos, batizada. Concluiu as regulares de Amigo a Pioneiro. Das avançadas, só terminou Amigo da Natureza. Queria ser capitã, mas o cargo ficou com uma colega.
 
 [corrigir vento no varal]
 título: Vento no varal
-texto: Desbravador de 14 anos, batizado. Fez uma classe por ano, de Amigo a Excursionista, sempre com a avançada no mesmo ano. O uniforme secou no varal em dia de ventania.
+texto: Desbravador de 14 anos, batizado. Fez uma classe por ano, de Amigo a Excursionista, sempre com a avançada no mesmo ano. O uniforme secou no varal em dia de ventania. É o capitão da unidade.
 
 [corrigir metade das avancadas]
 título: Metade das avançadas
-texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Nos três primeiros anos, terminou também a avançada. Nos três últimos, só a regular.
+texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Nos três primeiros anos, terminou também a avançada. Nos três últimos, só a regular. É a secretária da unidade.
 
 [corrigir de dois em dois]
 título: De dois em dois
@@ -568,7 +568,7 @@ texto: Desbravador de 15 anos, não batizado. Fez Companheiro aos 11, Pioneiro a
 
 [corrigir so trocou a camisa]
 título: Só trocou a camisa
-texto: Jovem de 16 anos, batizada, que veste a camisa branca pela primeira vez. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a avançada no mesmo ano. Não tem outras classes.
+texto: Jovem de 16 anos, batizada, que veste a camisa branca pela primeira vez. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a avançada no mesmo ano. Não tem outras classes. Até o mês passado, era a capitã da unidade.
 
 [corrigir terceira em falta]
 título: Terceira em falta
@@ -604,19 +604,19 @@ texto: Batizado, de 27 anos, usa a camisa branca há 11 anos seguidos. Tem as re
 
 [corrigir uniforme guardado]
 título: Uniforme guardado
-texto: Jovem de 20 anos, batizada, que usa a camisa branca há 1 ano. Dos 10 aos 13, fez uma classe por ano, de Amigo a Pioneiro, sempre com a avançada. Depois ficou anos longe do clube.
+texto: Jovem de 20 anos, batizada, que usa a camisa branca há 1 ano. Dos 10 aos 13, fez uma classe por ano, de Amigo a Pioneiro, sempre com a avançada. Foi capitã da unidade naquela época. Depois ficou anos longe do clube.
 
 [corrigir mala molhada]
 título: Mala molhada
-texto: Desbravador de 13 anos, batizado. Fez uma classe regular por ano, de Amigo a Pioneiro, com a avançada no mesmo ano. Só a avançada de Pioneiro ainda não terminou. Choveu no acampamento, e o uniforme teve que ser remontado.
+texto: Desbravador de 13 anos, batizado. Fez uma classe regular por ano, de Amigo a Pioneiro, com a avançada no mesmo ano. Só a avançada de Pioneiro ainda não terminou. Choveu no acampamento, e o uniforme teve que ser remontado. É o tesoureiro da unidade.
 
 [corrigir seis anos seis erros]
 título: Seis anos, seis erros
-texto: Desbravadora de 15 anos, batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano.
+texto: Desbravadora de 15 anos, batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano. É a capitã da unidade.
 
 [corrigir aos 12 fora do clube]
 título: Aos 12, fora do clube
-texto: Desbravador de 14 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11. Aos 12 ficou fora do clube. Voltou e fez Pioneiro aos 13 e Excursionista aos 14. Terminou cada avançada no mesmo ano da regular.
+texto: Desbravador de 14 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11. Aos 12 ficou fora do clube. Voltou e fez Pioneiro aos 13 e Excursionista aos 14. Terminou cada avançada no mesmo ano da regular. É o capitão da unidade.
 
 [corrigir montou com sobras]
 título: Montou com sobras

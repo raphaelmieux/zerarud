@@ -1,11 +1,11 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
 // Entrega a cópia guardada na hora e busca a versão nova para a próxima visita.
-const CACHE = 'zerarud-v11';
+const CACHE = 'zerarud-v13';
 const seis = (p) => [1, 2, 3, 4, 5, 6].map((i) => p + i);
-const PECAS = ['feltro', 'sarja', 'camisa-caqui', 'camisa-branca', 'lenco-desbravador', 'lenco-lider', 'emblema-d1', 'emblema-campo', 'tarja-clube', 'tarja-cargo',
+const PECAS = ['feltro', 'sarja', 'camisa-caqui', 'camisa-branca', 'lenco-desbravador', 'lenco-lider', 'emblema-d1', 'emblema-campo', 'tarja-clube', 'tarja-cargo', 'tarja-cargo-caqui',
   'tarja-nome-caqui', 'tarja-nome-branca', 'tempo-servico', 'globo-caqui', 'globo-branco', 'globo-master', 'globo-master-avancado', 'pin-batismo', 'pin-lider', 'pin-master',
   'pin-master-avancado', 'divisa-lider', 'barreta-excelencia', ...seis('barreta-'), ...seis('classe-'), ...seis('divisa-caqui-'), ...seis('divisa-branca-')];
-const ARQUIVOS = ['./', 'css/app.css', 'js/app.js', 'js/gabarito.js', 'js/motor.js', 'js/som.js', 'js/nuvem.js', 'js/backup.js', 'js/config.js', 'conteudo/tarefas.txt', 'fonts/anton.woff2', 'fonts/barlow-500.woff2',
+const ARQUIVOS = ['./', 'css/app.css', 'js/app.js', 'js/gabarito.js', 'js/tutorial.js', 'js/motor.js', 'js/som.js', 'js/nuvem.js', 'js/backup.js', 'js/config.js', 'conteudo/tarefas.txt', 'fonts/anton.woff2', 'fonts/barlow-500.woff2',
   'fonts/barlow-700.woff2', 'manifest.webmanifest', 'icons/icone-192.png', 'icons/favicon.png', 'img/logo.webp', 'img/bandeja.svg', ...PECAS.map((a) => `img/pecas/${a}.webp`),
   ...['pega', 'encaixa', 'volta', 'papel', 'errado', 'certo'].map((a) => `audio/efeitos/${a}.mp3`)];
 // As trilhas (audio/) são grandes: entram na cópia quando tocam pela primeira vez.

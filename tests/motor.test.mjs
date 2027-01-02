@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { ITENS, LUGARES, TAREFAS, TUTORIAL, conferir, montar } from '../js/gabarito.js';
+import { ITENS, LUGARES, TAREFAS, conferir, montar } from '../js/gabarito.js';
+import { LICOES } from '../js/tutorial.js';
 import { posicoes, lugarPerto, vazio, colocar, inspecionar, pontuar, lerTarefas } from '../js/motor.js';
 
 const textos = lerTarefas(readFileSync(new URL('../conteudo/tarefas.txt', import.meta.url), 'utf8'));
@@ -20,6 +21,7 @@ test('as fichas respeitam as regras, e o texto diz a mesma idade, batismo e temp
     const x = textos[id].texto; assert.deepEqual(conferir(f), [], id);
     assert.match(x, new RegExp(`de ${f.idade} anos`), id);
     assert.equal(!/[Nn]ão (é )?batizad/.test(x), f.batizado, id); assert.match(x, /batizad/i, id);
+    assert.equal(/É [oa] \p{L}+ da unidade\./u.test(x), !!f.unidade, id);
     if (f.anos) assert.match(x, new RegExp(`há ${f.anos} anos?`), id);
   }
 });
@@ -30,10 +32,11 @@ test('regras do uniforme', () => {
   assert.deepEqual(certo({ ...branco, nivel: 1, avancadas: [1, 2, 3, 5] }).eBase, ['divB3']); assert.deepEqual(certo({ ...branco, nivel: 1 }).eBase, []);
   assert.deepEqual(certo({ ...branco, nivel: 1, avancadas: seis }).eBase, ['divL']); assert.deepEqual(certo({ ...branco, avancadas: seis }).eBase, ['divB6']);
   assert.deepEqual(certo({ ...branco, anos: 1 }).dBase, []); assert.deepEqual(certo({ ...branco, anos: 2 }).dBase, ['tempo']); assert.deepEqual(certo({ ...branco, batizado: false }).dCargo, ['cargo']);
-  for (const m of [{ regulares: [1], avancadas: [2] }, { ...branco, nivel: 1, regulares: [1] }, { ...branco, nivel: 1, batizado: false }, { ...branco, nivel: 2 }, { anos: 2 }, { branca: true, idade: 17, anos: 2 }, { exc: 'caqui', avancadas: [1, 3] }, { ...branco, exc: 'branca' }]) assert.ok(conferir({ ...base, ...m }).length, JSON.stringify(m));
+  assert.deepEqual(certo({ unidade: true }).unidade, ['cargoC']); assert.deepEqual(certo({}).unidade, []); assert.deepEqual(certo(branco).unidade, []);
+  for (const m of [{ ...branco, unidade: true }, { regulares: [1], avancadas: [2] }, { ...branco, nivel: 1, regulares: [1] }, { ...branco, nivel: 1, batizado: false }, { ...branco, nivel: 2 }, { anos: 2 }, { branca: true, idade: 17, anos: 2 }, { exc: 'caqui', avancadas: [1, 3] }, { ...branco, exc: 'branca' }]) assert.ok(conferir({ ...base, ...m }).length, JSON.stringify(m));
 });
 test('a solução passa e cada item encaixa solto no próprio lugar', () => {
-  for (const t of [...TAREFAS, TUTORIAL]) {
+  for (const t of [...TAREFAS, ...LICOES.map((l) => l.tarefa)]) {
     const p = resolver(t); assert.ok(inspecionar(t, p, t.lenco).ok, t.id);
     for (const [l, ids] of Object.entries(t.certo)) posicoes(l, ids).forEach((c, i) => assert.equal(lugarPerto(ids[i], c.x, c.y), l, `${t.id} ${ids[i]}`));
   }
@@ -86,5 +89,19 @@ test('toda correção chega errada, com cada erro contando, e abre igual ao que 
     assert.deepEqual(p, t.inicio.postos, t.id); assert.ok(!r.ok, t.id);
     assert.ok(r.erros.length + r.faltam.length + !!r.erroLenco >= t.erros, t.id);
     for (const [l, ids] of Object.entries(p)) { if (!LUGARES[l].lista) assert.ok(ids.length <= 1, t.id + l); assert.ok(ids.length <= (LUGARES[l].lista || 1), t.id + l); }
+  }
+});
+
+test('os passos do tutorial levam cada uniforme até a aprovação', () => {
+  for (const { tarefa: t, passos } of LICOES) {
+    const p = structuredClone(t.inicio.postos); let lenco = t.inicio.lenco;
+    assert.deepEqual(conferir(t.ficha), []); assert.ok(!inspecionar(t, p, lenco).ok);
+    passos.forEach((s, i) => {
+      if (s.tirar) for (const l in p) p[l] = p[l].filter((x) => x !== s.tirar);
+      for (const [id, l] of s.pecas || []) { assert.ok(t.certo[l].includes(id), id); assert.ok(colocar(p, id, l)); }
+      if (s.lenco) lenco = t.lenco; if (s.ordem) p[s.ordem] = [...t.certo[s.ordem]];
+      if (s.inspecao) assert.equal(inspecionar(t, p, lenco).ok, i === passos.length - 1);
+      assert.ok(s.texto.length <= 200, `${s.titulo}: ${s.texto.length}`);
+    });
   }
 });

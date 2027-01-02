@@ -62,6 +62,7 @@ const REGRA = {
   eMeio: 'O globo fica na manga esquerda, abaixo do emblema do campo.',
   eBase: 'A divisa fica na parte de baixo da manga esquerda.',
   nome: 'A tarja de nome fica acima do bolso direito.',
+  unidade: 'A tarja de cargo na unidade fica acima do nome.',
   batismo: 'O pin de batismo fica na aba do bolso direito.',
   barTopo: 'A barreta de excelência fica sozinha, acima das outras.',
   barretas: 'As barretas de classe avançada ficam acima do bolso esquerdo.',
@@ -78,7 +79,8 @@ function porqueSobra(id, tarefa) {
   if (/^pinL/.test(id)) return 'O pin de liderança é só de quem já foi investido naquele nível.';
   if (id === 'exc') return tarefa.branca ? 'Na camisa branca, a excelência vem depois de 5 anos seguidos de serviço com avaliação positiva da igreja.' : 'Na camisa caqui, a excelência pede duas classes seguidas, com regular e avançada, em dois anos seguidos.';
   if (id === 'tempo') return tarefa.branca ? 'A estrela é para quem tem 2 anos ou mais de camisa branca.' : 'Na camisa caqui não se usa tempo de serviço.';
-  if (id === 'cargo') return 'Na camisa caqui não se usa tarja de cargo.';
+  if (id === 'cargo') return 'É da camisa branca. Na caqui, quem tem cargo na unidade usa a tarja com o emblema, acima do nome.';
+  if (id === 'cargoC') return tarefa.branca ? 'É da camisa caqui. Na branca, a tarja de cargo fica na manga direita.' : 'Esta pessoa não foi designada para um cargo na unidade.';
   if (id === 'batismo') return 'Quem ainda não foi batizado não usa este pin.';
   if (/^bar/.test(id)) return 'Esta classe avançada não foi concluída.';
   if (/^pin/.test(id)) return 'Esta classe regular não foi concluída.';

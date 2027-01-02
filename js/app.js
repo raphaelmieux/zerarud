@@ -1,4 +1,5 @@
-import { ITENS, LUGARES, LENCOS, TAREFAS, TUTORIAL, LARGURA, ALTURA } from './gabarito.js';
+import { ITENS, LUGARES, LENCOS, TAREFAS, LARGURA, ALTURA } from './gabarito.js';
+import { LICOES } from './tutorial.js';
 import { posicoes, lugarPerto, vazio, retirar, colocar, inspecionar, pontuar, meta, lerTarefas, juntar, reabrir } from './motor.js';
 import { tocar, ajustar, liberar, TRILHAS } from './som.js';
 import * as Nuvem from './nuvem.js';
@@ -12,7 +13,7 @@ let salvo = { estrelas: {}, pontos: {}, tutorial: false, partida: null, mod: 0, 
 try { salvo = { ...salvo, ...JSON.parse(localStorage.getItem(CHAVE)) }; } catch { /* primeira vez */ }
 const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(salvo)); } catch { /* sem espaço */ } };
 const avancou = (ms) => { salvo.mod = Date.now(); guardar(); Nuvem.agendar(ms); }; // mudou o progresso, não só um ajuste
-const liberada = (i) => TAREFAS[i].n === 1 || !!salvo.estrelas[TAREFAS[i].id] || !!salvo.estrelas[TAREFAS[i - 1].id];
+const liberada = (i) => TAREFAS[i].n === 1 || salvo.partida?.id === TAREFAS[i].id || !!salvo.estrelas[TAREFAS[i].id] || !!salvo.estrelas[TAREFAS[i - 1].id];
 
 // ---------- movimento: tudo entra e sai deslizando, com um pan amortecido
 const AMORTECE = 'cubic-bezier(.16,1,.3,1)', calmo = matchMedia('(prefers-reduced-motion:reduce)');
@@ -100,18 +101,18 @@ function mostrarLugares(id, alvo) {
   }
 }
 let avisoT;
-function avisar(t, ms = 2200) { clearTimeout(avisoT); if (t && !$('#aviso').textContent) entrar('#aviso', '0 -40px', 0, 500); $('#aviso').textContent = t; if (ms) avisoT = setTimeout(() => { $('#aviso').textContent = jogo?.passo ? jogo.passo.texto : ''; }, ms); }
+function avisar(t, ms = 2200) { clearTimeout(avisoT); if (t && !$('#aviso').textContent) entrar('#aviso', '0 -40px', 0, 500); $('#aviso').textContent = t; if (ms) avisoT = setTimeout(() => { $('#aviso').textContent = ''; }, ms); }
 
 function marcar(id) {
   marcado = id; mostrarLugares(id); desenhar();
   if (id) { comecar(); tocar('pega'); avisar(ITENS[id].nome); }
 }
 function por(id, lugar, x, y) {
-  marcado = null;
+  marcado = null; const antes = jogo.tutorial && structuredClone(jogo.postos);
   const ok = lugar && colocar(jogo.postos, id, lugar, x, y);
   if (!ok) retirar(jogo.postos, id);
   jogo.errados.delete(id); tocar(ok ? 'encaixa' : 'volta');
-  mostrarLugares(null); desenhar(); conferirPasso(); guardarPartida();
+  mostrarLugares(null); desenhar(); conferirPasso(id, antes); guardarPartida();
 }
 
 // ---------- pegar e arrastar
@@ -162,7 +163,7 @@ function largar(e) {
 palco.addEventListener('pointerup', largar); palco.addEventListener('pointercancel', largar);
 function escolherLenco(x) {
   jogo.lenco = jogo.lenco ? null : x < 1003 ? 'lider' : 'desbravador';
-  tocar(jogo.lenco ? 'encaixa' : 'volta'); avisar(jogo.lenco ? LENCOS[jogo.lenco].nome : 'Toque no lenço certo'); comecar(); desenhar(); guardarPartida();
+  tocar(jogo.lenco ? 'encaixa' : 'volta'); avisar(jogo.lenco ? LENCOS[jogo.lenco].nome : 'Toque no lenço certo'); comecar(); desenhar(); conferirPasso(); guardarPartida();
 }
 
 const relogio = (seg) => { const s = Math.floor(seg); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -186,7 +187,7 @@ function cartao(conteudo, acoes, lado = '14% 0') {
 }
 const fechar = () => { if ($('#veu').hidden) return; $('#veu').hidden = true; sair('#veu', '0 0', 350); };
 const estrelas = (n) => { const d = el('div', { className: 'estrelas', role: 'img', ariaLabel: `${n} de 3 estrelas` }); for (let i = 0; i < 3; i++) d.append(el('i', { className: i < n ? 'tem' : '' })); return d; };
-const texto = (t) => textos[t.id] || { titulo: t.id, texto: 'Texto da tarefa não encontrado em conteudo/tarefas.txt.' };
+const texto = (t) => licaoDe(t) || textos[t.id] || { titulo: t.id, texto: 'Texto da tarefa não encontrado em conteudo/tarefas.txt.' };
 const linha = (id, titulo, desc) => el('li', { className: id ? '' : 'so' }, id ? el('img', { src: ITENS[id]?.img || LENCOS[id].img, alt: '' }) : '', el('div', {}, el('b', { textContent: titulo }), desc));
 
 // ---------- prancheta: a tarefa da vez, sempre à mão
@@ -202,6 +203,7 @@ const naRoupa = (postos) => Object.values(postos).flat().length;
 function abrirPrancheta(abrir) {
   if (abrir === !prancheta.inert) return;
   prancheta.inert = !abrir; $('#b-tarefa').setAttribute('aria-expanded', String(abrir)); tocar('papel');
+  if (!abrir) conferirPasso();
   if (abrir) escreverPrancheta(); else if (prancheta.contains(document.activeElement)) $('#b-tarefa').focus({ preventScroll: true });
 }
 function escreverPrancheta() {
@@ -209,10 +211,11 @@ function escreverPrancheta() {
   $('#p-meta').textContent = `${t.grupo} ${t.n} de ${t.de}, camisa ${t.branca ? 'branca' : 'caqui'}`;
   $('#p-titulo').textContent = x.titulo; $('#p-texto').textContent = x.texto;
   $('#p-conta').textContent = t.erros ? `Este uniforme chegou com ${t.erros} erros. Para tirar uma peça, arraste até a bandeja. Bônus de tempo até ${relogio(meta(t))}.` : `${n} de ${t.itens} itens no uniforme${t.lenco ? `. Lenço: ${jogo.lenco ? 'escolhido' : 'falta escolher'}` : ''}. Bônus de tempo até ${relogio(meta(t))}.`;
-  $('#b-comecar').textContent = jogo.comecou ? 'Recolher' : m || jogo.tempo ? 'Continuar' : 'Começar'; $('#b-refazer').hidden = !m;
+  if (jogo.tutorial) $('#p-conta').textContent = 'No tutorial, o relógio fica parado.';
+  $('#b-comecar').textContent = jogo.comecou ? 'Recolher' : m || jogo.tempo ? 'Continuar' : 'Começar'; $('#b-refazer').hidden = !m || jogo.tutorial;
 }
 // A primeira peça (ou o botão) põe o relógio para andar e recolhe a prancheta.
-function comecar() { if (!jogo || jogo.tutorial) return; jogo.comecou = true; abrirPrancheta(false); }
+function comecar() { if (!jogo) return; jogo.comecou = true; abrirPrancheta(false); }
 function guardarPartida() {
   if (!jogo || jogo.tutorial || jogo.fim) return;
   if (!mexeu() && salvo.partida?.id !== jogo.tarefa.id && !jogo.falhas) return; // só abriu: não apaga a partida de outra tarefa
@@ -222,6 +225,7 @@ function guardarPartida() {
 function mudarLado(l) {
   salvo.lado = l === 'd' ? 'd' : 'e'; corpo.dataset.lado = salvo.lado;
   const b = $('#b-tarefa'); salvo.lado === 'd' ? $('#lado-d').insertBefore(b, $('#b-inspecao')) : $('#b-sair').after(b);
+  situarGuia();
   document.querySelectorAll('#lados button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.lado === salvo.lado)));
 }
 
@@ -231,7 +235,7 @@ function tela(nome) {
   const antes = atual; atual = nome;
   for (const n of ['inicio', 'lista', 'ajustes']) $('#' + n).hidden = nome !== n;
   corpo.classList.toggle('em-jogo', nome === 'jogo'); palco.classList.toggle('jogando', nome === 'jogo');
-  if (nome !== 'jogo') { jogo = null; marcado = null; $('#mao').hidden = true; avisar('', 0); vestir(false); lencoEl.lider.classList.add('fora'); lencoEl.desbravador.classList.toggle('fora', nome === 'inicio'); }
+  if (nome !== 'jogo') { jogo = null; marcado = null; $('#mao').hidden = true; guia.hidden = true; avisar('', 0); vestir(false); lencoEl.lider.classList.add('fora'); lencoEl.desbravador.classList.toggle('fora', nome === 'inicio'); }
   if (nome === 'lista') listar(); if (nome === 'inicio') receberJogador(); if (nome === 'ajustes') pintarAjustes();
   if (nome === 'jogo') return entrarEmJogo(antes);
   if (antes === nome) return;
@@ -264,7 +268,7 @@ function listar() {
 }
 function jogar(tarefa, doZero) {
   arrasto = null; marcado = null; fechar(); ultima = tarefa.id;
-  jogo = { tarefa, postos: vazio(), onde: {}, errados: new Set(), lenco: null, tempo: 0, falhas: 0, fim: false, tutorial: tarefa === TUTORIAL, comecou: false };
+  jogo = { tarefa, postos: vazio(), onde: {}, errados: new Set(), lenco: null, tempo: 0, falhas: 0, fim: false, tutorial: !!licaoDe(tarefa), comecou: false };
   if (tarefa.inicio) Object.assign(jogo, { postos: reabrir(tarefa.inicio.postos), lenco: tarefa.inicio.lenco });
   const p = salvo.partida;
   if (p?.id === tarefa.id && !doZero) Object.assign(jogo, { postos: reabrir(p.postos), lenco: tarefa.lenco && Object.hasOwn(LENCOS, p.lenco || '') ? p.lenco : null, tempo: Math.max(0, Number(p.tempo) || 0), falhas: Math.max(0, Number(p.falhas) || 0) });
@@ -274,7 +278,7 @@ function jogar(tarefa, doZero) {
   // as peças já nascem no lugar e sobem junto com a bandeja
   palco.classList.add('parado'); desenhar(); void palco.offsetWidth; palco.classList.remove('parado');
   for (const id in lencoEl) if (!lencoEl[id].classList.contains('fora')) entrar(lencoEl[id], '0 -1380px', 380, 1200, false);
-  if (!jogo.tutorial) { escreverPrancheta(); abrirPrancheta(true); entrar(prancheta, `${salvo.lado === 'd' ? 130 : -130}% 0`, 350, 900, false); }
+  { escreverPrancheta(); abrirPrancheta(true); entrar(prancheta, `${salvo.lado === 'd' ? 130 : -130}% 0`, 350, 900, false); }
 }
 const emAndamento = () => TAREFAS.find((t, i) => t.id === salvo.partida?.id && liberada(i));
 const proxima = (grupo) => TAREFAS.find((t, i) => liberada(i) && !salvo.estrelas[t.id] && (!grupo || t.grupo === grupo)) || (grupo ? proxima() : null);
@@ -283,11 +287,6 @@ function inspecao() {
   if (!jogo || jogo.fim) return;
   marcado = null; mostrarLugares(null); comecar();
   const t = jogo.tarefa, r = inspecionar(t, jogo.postos, jogo.lenco);
-  if (jogo.tutorial) {
-    if (r.ok) return fimTutorial();
-    jogo.errados = new Set(r.erros.map((e) => e.id)); desenhar(); tocar('errado');
-    return avisar('Ainda não. Siga a mão e tente de novo.');
-  }
   if (!r.ok) {
     jogo.falhas++; guardarPartida(); jogo.errados = new Set(r.erros.map((e) => e.id)); desenhar(); tocar('errado');
     const lis = [];
@@ -298,9 +297,10 @@ function inspecao() {
       const reg = {}; r.faltam.forEach((f) => { reg[f.regiao] = (reg[f.regiao] || 0) + 1; });
       lis.push(linha(null, `Faltam itens: ${r.faltam.length}`, Object.entries(reg).map(([k, n]) => `${k} (${n})`).join(', ')));
     }
-    return cartao([el('h2', { textContent: 'Ainda não passou na inspeção' }), el('ul', {}, ...lis)], [['Corrigir']]);
+    return cartao([el('h2', { textContent: 'Ainda não passou na inspeção' }), el('ul', {}, ...lis)], [['Corrigir', () => { const s = jogo?.passo; if (s?.inspecao && jogo.licao.passos.at(-1) !== s) passo(jogo.licao.passos.indexOf(s) + 1); }]]);
   }
   jogo.fim = true; desenhar(); tocar('certo');
+  if (jogo.tutorial) return fimLicao();
   const p = pontuar(t, jogo.falhas, jogo.tempo);
   salvo.estrelas[t.id] = Math.max(salvo.estrelas[t.id] || 0, p.estrelas); salvo.pontos[t.id] = Math.max(salvo.pontos[t.id] || 0, p.total); salvo.partida = null; avancou(300);
   const dl = el('dl'); const par = (a, b, c = '') => dl.append(el('dt', { textContent: a, className: c }), el('dd', { textContent: b, className: c }));
@@ -310,36 +310,77 @@ function inspecao() {
     [acabou ? ['Ver tarefas', () => tela('lista')] : [GRUPOS[seg.grupo].proxima, () => jogar(seg)], ['Jogar de novo', () => jogar(t)], ...(acabou ? [] : [['Tarefas', () => tela('lista')]])]), 700);
 }
 
-// ---------- tutorial
-const PASSOS = [
-  { id: 'nomeC', l: 'nome', texto: 'Arraste a tarja de nome caqui para cima do bolso.' },
-  { id: 'batismo', l: 'batismo', texto: 'Agora o pin de batismo, na aba do bolso.' },
-  { id: 'd1', l: 'dMeio', texto: 'O D1 vai na manga direita de quem veste. Na tela, ela aparece à esquerda.' },
-  { fim: true, texto: 'A tarja branca sobrou porque a camisa é caqui. Toque em Inspeção.' },
-];
+// ---------- tutorial: duas lições, com um painel que acompanha cada passo
+const guia = $('#guia'), licaoDe = (t) => LICOES.find((l) => l.tarefa === t);
 function tutorial() {
-  jogar(TUTORIAL);
-  cartao([el('h2', { textContent: 'Como jogar' }), el('p', { textContent: 'Você recebe uma tarefa e monta o uniforme de quem está nela. Os itens ficam na bandeja. Alguns não servem para a tarefa e devem ficar lá.' })], [['Vamos lá', () => passo(0)], ['Pular', pularTutorial]]);
+  cartao([el('h2', { textContent: 'Como jogar' }), p('Você recebe a descrição de uma pessoa e monta o uniforme de gala dela, peça por peça. Depois, passa pela inspeção.'),
+    p('O tutorial tem duas partes. Na primeira, você monta uma camisa caqui inteira. Na segunda, arruma uma camisa branca.')],
+  [['Começar', () => licao(0)], ['Ir para a camisa branca', () => licao(1)], ['Pular', pularTutorial]]);
 }
 function pularTutorial() { salvo.tutorial = true; avancou(); tela('inicio'); }
-function passo(i) {
-  if (!jogo?.tutorial) return;
-  jogo.passo = PASSOS[i]; avisar(jogo.passo.texto, 0); const mao = $('#mao'); mao.getAnimations().forEach((a) => a.cancel());
-  mao.hidden = !!jogo.passo.fim; $('#b-inspecao').classList.toggle('chama', !!jogo.passo.fim);
-  if (jogo.passo.fim) return;
-  const it = ITENS[jogo.passo.id], c = casa(it.id), L = LUGARES[jogo.passo.l], t = (x, y) => `translate(${x - 36}px,${y}px)`;
-  const de = t(c.x + it.w * c.k / 2, c.y + it.h * c.k / 2), para = t(L.x, L.y);
-  mao.animate([{ transform: de, opacity: 0 }, { transform: de, opacity: 1, offset: .15 }, { transform: para, opacity: 1, offset: .75 }, { transform: para, opacity: 0 }], { duration: 2400, iterations: Infinity, easing: 'ease-in-out' });
+function licao(n) { jogar(LICOES[n].tarefa); jogo.licao = LICOES[n]; passo(0); }
+const noLugar = ([id, l]) => jogo.postos[l].includes(id);
+function feito(s) {
+  if (s.pecas) return s.pecas.every(noLugar);
+  if (s.tirar) return naBandeja(s.tirar);
+  if (s.lenco) return jogo.lenco === jogo.tarefa.lenco;
+  if (s.ordem) return JSON.stringify(jogo.postos[s.ordem]) === JSON.stringify(jogo.tarefa.certo[s.ordem]);
+  return s.prancheta ? prancheta.inert : false; // leitura espera o botão; inspeção, a resposta
 }
-function conferirPasso() {
-  if (!jogo?.passo) return;
-  const i = PASSOS.findIndex((p) => p.fim || !jogo.postos[p.l].includes(p.id)); passo(i);
+function passo(i, erro) {
+  if (!jogo?.licao || jogo.fim) return;
+  const { passos } = jogo.licao, s = passos[i], novo = jogo.passo !== s, ler = !(s.pecas || s.tirar || s.lenco || s.ordem || s.prancheta || s.inspecao);
+  if (novo) Object.assign(jogo, { passo: s, ajuda: false });
+  // quem já fez o que o passo pede ainda lê a explicação
+  const pronto = novo && !s.prancheta && feito(s);
+  guia.replaceChildren(el('div', {}, el('p', { className: 'meta', textContent: `Parte ${jogo.tarefa.n} de 2, passo ${i + 1} de ${passos.length}` }), el('h3', { textContent: s.titulo }),
+    el('p', { className: erro ? 'nao' : '', textContent: erro || s.texto }), ler || pronto ? el('button', { className: 'grande', textContent: 'Continuar', onclick: () => passo(i + 1) }) : ''));
+  guia.classList.toggle('erro', !!erro); guia.hidden = false; situarGuia(novo); mostrarMao(pronto ? {} : s);
+  $('#b-inspecao').classList.toggle('chama', !!s.inspecao);
 }
-function fimTutorial() {
-  jogo.fim = true; jogo.passo = null; avisar('', 0); $('#b-inspecao').classList.remove('chama'); tocar('certo'); salvo.tutorial = true; avancou();
-  cartao([el('h2', { textContent: 'Aprovado!' }), el('p', { textContent: 'Nas tarefas de verdade, a bandeja vem cheia. Leia o texto, escolha só o que ele pede e chame a inspeção.' }),
-    el('p', { textContent: 'Na camisa branca há dois lenços: toque no certo. Para trocar, toque nele de novo.' }), el('p', { textContent: 'Você ganha uma estrela por completar, uma por acertar na primeira inspeção e uma por terminar no tempo do bônus.' })],
-  [['Aprender as regras', () => regras(0, true)], ['Início', () => tela('inicio')]]);
+// O painel fica na metade da tela que o passo não usa.
+function situarGuia(anima) {
+  const s = jogo?.passo; if (!s || guia.hidden) return;
+  const alvo = s.pecas ? LUGARES[s.pecas[0][1]].x : s.tirar ? 284 : s.ordem ? LUGARES[s.ordem].x : s.prancheta ? (salvo.lado === 'd' ? 1700 : 300) : 0;
+  const direita = alvo < LARGURA / 2, de = s.lenco ? 1215 : 1035, a = 1915, antes = guia.dataset.lado;
+  // sem cobrir os botões dos lados
+  const coluna = Math.max($('#lado-d').getBoundingClientRect().width, $('#lado-e').getBoundingClientRect().width) + 12, fora = Math.min(ox + a * escala, innerWidth - coluna), w = Math.min(fora - ox - de * escala, 430);
+  guia.dataset.lado = direita ? 'd' : 'e';
+  Object.assign(guia.style, { left: `${direita ? ox + de * escala : innerWidth - ox - de * escala - w}px`, width: `${w}px`, maxHeight: `${690 * escala - 8}px` });
+  // no celular, a prancheta aberta ocupa a camisa: o painel desce para cima da bandeja
+  guia.classList.toggle('embaixo', !!s.prancheta && compacto);
+  if (anima) antes !== guia.dataset.lado ? entrar(guia, `${direita ? 60 : -60}% 0`, 0, 800) : entrar(guia.firstChild, '24px 0', 0, 600);
+}
+function mostrarMao(s) {
+  const mao = $('#mao'); mao.getAnimations().forEach((a) => a.cancel());
+  const falta = s.pecas?.find((q) => !noLugar(q)), mostra = (falta && (!s.sozinho || jogo.ajuda)) || s.tirar || s.ordem || (s.lenco && jogo.ajuda);
+  mao.hidden = !mostra; if (!mostra) return;
+  const meio = (id) => { const o = jogo.onde[id]; return [o.x + ITENS[id].w * o.k / 2, o.y + ITENS[id].h * o.k / 2]; }, t = ([x, y]) => `translate(${x - 36}px,${y}px)`;
+  let de, para;
+  if (falta) { const [id, l] = falta, fila = [...jogo.postos[l].filter((o) => o !== id), id], q = posicoes(l, fila).at(-1); de = meio(id); para = [q.x, q.y]; }
+  else if (s.tirar) { de = meio(s.tirar); para = [1000, 900]; }
+  else if (s.ordem) { const f = jogo.postos[s.ordem], n = f.findIndex((id, i) => id !== jogo.tarefa.certo[s.ordem][i]), m = meio(f[n + 1]); de = meio(f[n]); para = [m[0] + 30, m[1]]; }
+  else de = para = [jogo.tarefa.lenco === 'lider' ? 919 : 1087, 400];
+  mao.animate([{ transform: t(de), opacity: 0 }, { transform: t(de), opacity: 1, offset: .15 }, { transform: t(para), opacity: 1, offset: .75 }, { transform: t(para), opacity: 0 }], { duration: 2400, iterations: Infinity, easing: 'ease-in-out' });
+}
+function conferirPasso(id, antes) {
+  const s = jogo?.passo; if (!s || jogo.fim) return;
+  const i = jogo.licao.passos.indexOf(s);
+  if (feito(s)) return passo(i + 1);
+  // peça errada: volta como estava, e o painel diz por quê
+  const ruim = id && !naBandeja(id) && inspecionar(jogo.tarefa, jogo.postos, jogo.lenco).erros.find((e) => e.id === id && !e.ordem);
+  if (ruim) { jogo.postos = antes; jogo.ajuda = true; tocar('errado'); desenhar(); return passo(i, `${ITENS[id].nome}: ${ruim.texto}`); }
+  if (s.lenco && jogo.lenco) { jogo.ajuda = true; return passo(i, 'Este é o lenço de desbravador. Toque nele para soltar e escolha o de borda vermelha.'); }
+  passo(i);
+}
+function fimLicao() {
+  const { n } = jogo.tarefa; guia.hidden = true; $('#mao').hidden = true; $('#b-inspecao').classList.remove('chama'); jogo.passo = null; salvo.tutorial = true; avancou();
+  setTimeout(() => (n === 1
+    ? cartao([el('h2', { textContent: 'Camisa caqui aprovada!' }), p(`Você montou um uniforme inteiro, com ${jogo.tarefa.itens} itens. Agora conheça a camisa branca: ela tem lenço para escolher, tempo de serviço e liderança.`)],
+      [['Ir para a camisa branca', () => licao(1)], ['Início', () => tela('inicio')]])
+    : cartao([el('h2', { textContent: 'Tutorial concluído!' }), p('Nas partidas de verdade não há mão nem dica, e o relógio anda. Cada uniforme vale até três estrelas:'),
+      el('ul', {}, linha(null, 'Completar', 'Passar na inspeção, sem limite de tentativas.'), linha(null, 'Acertar de primeira', 'Passar já na primeira inspeção.'), linha(null, 'Terminar no tempo', 'Passar antes de acabar o bônus, que aparece na prancheta.'))],
+    [['Aprender as regras', () => regras(0, true)], ['Início', () => tela('inicio')]])), 700);
 }
 
 // ---------- regras do uniforme: parte final do tutorial, e sempre à mão na prancheta e no início
@@ -355,9 +396,11 @@ const REGRAS = [
   ['Excelência na camisa branca', () => [p('A igreja avalia o serviço depois de 5 anos seguidos, contados a partir dos 16 anos de idade.'), el('ul', {},
     linha('exc', 'Recebe', 'A avaliação foi positiva. Não importa quantas classes a pessoa concluiu.'),
     linha(null, 'Não recebe', 'A avaliação foi negativa ou houve pausa nos 5 anos. Só o tempo de serviço não garante a barreta.')), p('A barreta de excelência fica sozinha, acima das outras.')]],
-  ['Cargo, tempo e batismo', () => [el('ul', {},
-    linha('cargo', 'Cargo', 'A camisa branca é usada a partir dos 16 anos, sempre com cargo. Quem não é batizado também tem cargo, mas não pode ser conselheiro nem diretor.'),
-    linha('tempo', 'Tempo de serviço', 'A partir de 2 anos de camisa branca. A camisa caqui não usa cargo nem esta estrela.'),
+  ['Cargo', () => [el('ul', {},
+    linha('cargoC', 'Cargo na unidade', 'Só na camisa caqui, acima do nome, e só para quem foi designado para um cargo na unidade.'),
+    linha('cargo', 'Cargo na camisa branca', 'A camisa branca é usada a partir dos 16 anos, sempre com cargo. Quem não é batizado também tem cargo, mas não pode ser conselheiro nem diretor.'))]],
+  ['Tempo de serviço e batismo', () => [el('ul', {},
+    linha('tempo', 'Tempo de serviço', 'A partir de 2 anos de camisa branca. A camisa caqui não usa esta estrela.'),
     linha('batismo', 'Batismo', 'Só para quem é batizado, nas duas camisas.'))]],
   ['Líderes', () => [el('ul', {},
     linha('lider', 'Líder', 'É batizado e tem as seis classes regulares. Usa o lenço e o pin de Líder.'),
@@ -467,7 +510,7 @@ addEventListener('pointerup', () => { liberar(); aplicarSom(); }, { once: true }
 addEventListener('click', (e) => { if (e.target.closest?.('#b-jogar,#b-tarefas,#cartao .grande') && !e.target.closest('.b-nuvem')) Nuvem.renovar(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) guardarPartida(); });
 addEventListener('contextmenu', (e) => e.preventDefault());
-addEventListener('resize', () => { medir(); if (jogo?.passo) passo(PASSOS.indexOf(jogo.passo)); });
+addEventListener('resize', () => { medir(); situarGuia(); if (jogo?.passo) mostrarMao(jogo.passo); });
 
 mudarLado(salvo.lado); aplicarSom(); medir(); tela('inicio');
 try { const r = await fetch('conteudo/tarefas.txt'); if (r.ok) textos = lerTarefas(await r.text()); } catch { /* sem rede e sem cópia */ }

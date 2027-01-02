@@ -10,6 +10,7 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 
 - São 29 tarefas, em que o texto diz o que a pessoa recebeu; 24 desafios, em que o texto conta a história e o jogador decide pelas regras; e 106 correções, em que o uniforme já chega montado com erros. Cada grupo tem a sua ordem, do mais fácil ao mais difícil, e concluir um uniforme libera o seguinte do grupo.
 - Os erros de cada correção ficam em `CORRECOES`, em `js/gabarito.js`.
+- O tutorial tem duas lições, uma camisa caqui montada do zero e uma branca para arrumar. Textos e passos ficam em `js/tutorial.js`.
 - O tutorial termina com as regras do uniforme e quatro casos sobre a barreta de excelência. As regras também abrem pela prancheta e pela tela inicial.
 - A peça encaixa em qualquer lugar que aceite aquele tipo de peça, mesmo que seja o errado. Só a Inspeção diz se está certo.
 - Na primeira inspeção com erro, o jogo diz em que região falta item. A partir da segunda, diz qual item falta.
@@ -25,7 +26,7 @@ Edite `conteudo/tarefas.txt`. Cada bloco começa com o nome da tela entre colche
 - A divisa conta só as avançadas seguidas, a partir de Amigo da Natureza.
 - Líder exige batismo e as seis regulares. Máster exige também as seis avançadas, e Máster Avançado exige Máster. Cada nível soma um pin.
 - A divisa de Líder é do Líder com as seis avançadas. Os outros usam a divisa das avançadas seguidas.
-- Camisa caqui (10 a 15 anos) não usa cargo nem tempo de serviço. Camisa branca (16 em diante) sempre tem cargo, e a estrela vem a partir de 2 anos.
+- Camisa caqui (10 a 15 anos) não usa tempo de serviço. Quem foi designado para um cargo na unidade usa a tarja com o emblema, acima do nome; os outros não usam tarja de cargo. Camisa branca (16 em diante) sempre tem cargo, e a estrela vem a partir de 2 anos.
 - Excelência na caqui: duas classes seguidas, com regular e avançada, em dois anos seguidos. Ela continua na camisa branca.
 - Excelência na branca: 5 anos seguidos de serviço, a partir dos 16, com avaliação positiva da igreja, com ou sem classes.
 
