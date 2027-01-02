@@ -269,3 +269,379 @@ texto: Líder Máster investido de 25 anos, batizado, que usa a camisa branca h�
 [corrigir master avancado]
 título: Bagunça geral
 texto: Líder Máster Avançado investida de 30 anos, batizada, que usa a camisa branca há 12 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[corrigir primeiro dia]
+título: Primeiro dia
+texto: Desbravador de 10 anos, não batizado, que entrou no clube este mês e ainda não concluiu nenhuma classe.
+
+[corrigir batismo no sabado]
+título: Batismo no sábado
+texto: Desbravadora de 11 anos, batizada no último sábado. Concluiu a classe de Amigo, mas não a avançada.
+
+[corrigir uniforme do irmao]
+título: Uniforme do irmão
+texto: Desbravador de 10 anos, batizado. Herdou o uniforme do irmão mais velho. Por enquanto, só concluiu a classe de Amigo.
+
+[corrigir costurou de cabeca]
+título: Costurou de cabeça
+texto: Desbravadora de 11 anos, batizada. Concluiu Amigo e Companheiro. Das avançadas, tem só Amigo da Natureza. Os emblemas foram costurados sem olhar o regulamento.
+
+[corrigir excelencia esquecida]
+título: Excelência esquecida
+texto: Desbravador de 11 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a sua avançada no mesmo ano.
+
+[corrigir globo de outra camisa]
+título: Globo de outra camisa
+texto: Desbravadora de 11 anos, batizada. Entrou no clube este ano e concluiu Companheiro, sem a avançada. Não tem a classe de Amigo.
+
+[corrigir ordem trocada]
+título: Ordem trocada
+texto: Desbravador de 12 anos, batizado. Concluiu Amigo, Companheiro e Pesquisador. A única avançada que terminou foi Amigo da Natureza.
+
+[corrigir ajudante da secretaria]
+título: Ajudante da secretaria
+texto: Desbravadora de 13 anos, não batizada. Entrou no clube este ano e concluiu Pioneiro, sem a avançada. Às vezes ajuda na secretaria do clube.
+
+[corrigir barreta misturada]
+título: Barreta misturada
+texto: Desbravador de 12 anos, batizado. Aos 11 fez Companheiro e aos 12 fez Pesquisador, cada uma com a avançada no mesmo ano. A classe de Amigo ele não fez.
+
+[corrigir dois anos parada]
+título: Dois anos parada
+texto: Desbravadora de 13 anos, batizada. Fez Amigo com a avançada aos 10 e Pioneiro com a avançada aos 13. Nos dois anos do meio, não concluiu nenhuma classe.
+
+[corrigir fez 16 anos]
+título: Fez 16 anos
+texto: Jovem de 16 anos, batizado, que acabou de passar para a camisa branca. Só concluiu a classe de Amigo, sem a avançada.
+
+[corrigir lenco emprestado]
+título: Lenço emprestado
+texto: Jovem de 18 anos, batizada, que usa a camisa branca há 2 anos. Ainda não concluiu nenhuma classe.
+
+[corrigir cade o lenco]
+título: Cadê o lenço?
+texto: Jovem de 17 anos, batizado, que usa a camisa branca há 1 ano. Concluiu só a classe de Guia, sem a avançada.
+
+[corrigir uma classe so]
+título: Uma classe só
+texto: Jovem de 17 anos, não batizada, que usa a camisa branca há 1 ano. Concluiu Pesquisador com a avançada, e nenhuma outra classe.
+
+[corrigir resto da caqui]
+título: Resto da caqui
+texto: Jovem de 18 anos, batizado, que usa a camisa branca há 2 anos. Concluiu Amigo e Companheiro, mas nenhuma avançada.
+
+[corrigir servico bem avaliado]
+título: Serviço bem avaliado
+texto: Batizada, de 24 anos, usa a camisa branca há 8 anos seguidos. Não concluiu nenhuma classe. A igreja avaliou o serviço dela, e o resultado foi positivo.
+
+[corrigir uma classe completa]
+título: Uma classe completa
+texto: Desbravador de 14 anos, batizado. Entrou no clube este ano e fez Excursionista com a avançada. Não tem outras classes.
+
+[corrigir pin no bolso errado]
+título: Pin no bolso errado
+texto: Desbravadora de 13 anos, batizada. Concluiu Amigo e Companheiro. Das avançadas, só terminou Companheiro de Excursionismo.
+
+[corrigir correria do desfile]
+título: Correria do desfile
+texto: Desbravador de 10 anos, batizado. Concluiu Amigo e Amigo da Natureza. Arrumou o uniforme dez minutos antes do desfile.
+
+[corrigir conta errada]
+título: Conta errada
+texto: Desbravadora de 14 anos, batizada. Fez Amigo com a avançada aos 10 e Companheiro com a avançada aos 12. Aos 11, não concluiu nada. Aos 13 fez Pesquisador e aos 14 fez Pioneiro, as duas sem a avançada.
+
+[corrigir nada de amigo]
+título: Nada de Amigo
+texto: Desbravador de 14 anos, batizado. Tem as regulares de Companheiro, Pesquisador e Pioneiro. Das avançadas, concluiu Companheiro de Excursionismo e Pioneiro de Novas Fronteiras.
+
+[corrigir engrenou no fim]
+título: Engrenou no fim
+texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Só concluiu as avançadas de Excursionista e de Guia, cada uma no mesmo ano da regular.
+
+[corrigir pin a mais]
+título: Pin a mais
+texto: Desbravador de 13 anos, não batizado. Fez uma classe por ano, de Amigo a Pioneiro, sempre com a avançada no mesmo ano.
+
+[corrigir mudou de cidade]
+título: Mudou de cidade
+texto: Desbravadora de 12 anos, batizada. Fez Amigo com a avançada aos 10. Depois mudou de cidade e não concluiu mais nenhuma classe.
+
+[corrigir costura da avo]
+título: Costura da avó
+texto: Desbravador de 11 anos, batizado. Concluiu Amigo e Companheiro, mas nenhuma avançada. A avó costurou tudo com muito carinho.
+
+[corrigir fileira baguncada]
+título: Fileira bagunçada
+texto: Desbravadora de 15 anos, batizada. Tem as seis classes regulares. Das avançadas, só concluiu Amigo da Natureza.
+
+[corrigir cade o nome]
+título: Cadê o nome?
+texto: Desbravadora de 11 anos, batizada. Aos 10 fez Amigo e aos 11 fez Companheiro, cada uma com a avançada no mesmo ano.
+
+[corrigir chegou aos 12]
+título: Chegou aos 12
+texto: Desbravador de 15 anos, batizado. Entrou no clube aos 12 e fez uma classe regular por ano, de Pesquisador a Guia. Nos dois primeiros anos fez também a avançada. Depois, só a regular.
+
+[corrigir o ano que faltou]
+título: O ano que faltou
+texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, mas ficou fora do clube aos 11 e não tem Companheiro. Terminou as avançadas de Amigo, Pesquisador e Pioneiro, cada uma no ano da regular.
+
+[corrigir completou as seis]
+título: Completou as seis
+texto: Jovem de 16 anos, batizado, que veste a camisa branca pela primeira vez. Dos 10 aos 15, fez uma classe por ano, sempre com a avançada. Ainda não é Líder investido.
+
+[corrigir cargo fora do lugar]
+título: Cargo fora do lugar
+texto: Jovem de 17 anos, batizada, que usa a camisa branca há 1 ano. Tem as regulares de Amigo a Pesquisador. Das avançadas, só concluiu Pesquisador de Campo e Bosque.
+
+[corrigir um ano no meio]
+título: Um ano no meio
+texto: Jovem de 18 anos, batizado, que usa a camisa branca há 2 anos. Fez Amigo com a avançada aos 10 e Companheiro com a avançada só aos 12. Não tem outras classes.
+
+[corrigir tres anos ajudando]
+título: Três anos ajudando
+texto: Jovem de 19 anos, não batizada, que usa a camisa branca há 3 anos. Ainda não concluiu nenhuma classe.
+
+[corrigir cinco anos completos]
+título: Cinco anos completos
+texto: Batizado, de 21 anos, usa a camisa branca há 5 anos seguidos. Concluiu só a classe de Amigo, sem a avançada. A igreja avaliou bem o serviço dele.
+
+[corrigir classe solta]
+título: Classe solta
+texto: Jovem de 20 anos, batizada, que usa a camisa branca há 3 anos. Concluiu Companheiro com a avançada, e nenhuma outra classe.
+
+[corrigir a igreja disse nao]
+título: A igreja disse não
+texto: Batizado, de 22 anos, usa a camisa branca há 6 anos seguidos. Tem Pioneiro e Excursionista, e só a avançada de Pioneiro. A avaliação do serviço pela igreja foi negativa.
+
+[corrigir comecou tarde]
+título: Começou tarde
+texto: Jovem de 18 anos, batizada, que usa a camisa branca há 1 ano. Aos 14 fez Excursionista e aos 15 fez Guia, cada uma com a avançada no mesmo ano. Não tem outras classes.
+
+[corrigir parou e voltou]
+título: Parou e voltou
+texto: Desbravador de 13 anos, batizado. Fez Amigo aos 10, ficou fora aos 11 e voltou para fazer Companheiro aos 12 e Pesquisador aos 13. Terminou cada avançada no mesmo ano da regular.
+
+[corrigir tarja trocada]
+título: Tarja trocada
+texto: Desbravadora de 12 anos, não batizada. Chegou ao clube este ano e concluiu Pesquisador, sem a avançada.
+
+[corrigir divisa adiantada]
+título: Divisa adiantada
+texto: Jovem de 19 anos, batizado, que usa a camisa branca há 2 anos. Dos 10 aos 13, fez uma classe regular por ano, de Amigo a Pioneiro. Terminou as avançadas até Pesquisador de Campo e Bosque, cada uma no ano da regular.
+
+[corrigir classes salteadas]
+título: Classes salteadas
+texto: Desbravadora de 14 anos, batizada. Tem Amigo, Companheiro e Excursionista. Das avançadas, concluiu só Amigo da Natureza.
+
+[corrigir ainda nao investido]
+título: Ainda não investido
+texto: Batizado, de 25 anos, usa a camisa branca há 9 anos seguidos. Tem as seis classes regulares e nenhuma avançada. Nunca foi investido Líder. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir tudo emprestado]
+título: Tudo emprestado
+texto: Desbravadora de 10 anos, não batizada. Concluiu a classe de Amigo, mas não a avançada. Cada peça do uniforme veio de uma pessoa diferente.
+
+[corrigir so a segunda avancada]
+título: Só a segunda avançada
+texto: Desbravador de 11 anos, batizado. Concluiu Amigo e Companheiro. Não terminou Amigo da Natureza, mas terminou Companheiro de Excursionismo.
+
+[corrigir caiu na mudanca]
+título: Caiu na mudança
+texto: Desbravadora de 12 anos, batizada. Fez uma classe por ano, de Amigo a Pesquisador, sempre com a avançada no mesmo ano. Algumas peças se perderam na mudança de casa.
+
+[corrigir otimismo demais]
+título: Otimismo demais
+texto: Desbravador de 12 anos, batizado. Concluiu as regulares de Amigo, Companheiro e Pesquisador. Nunca terminou uma avançada.
+
+[corrigir avancadas do meio]
+título: Avançadas do meio
+texto: Desbravadora de 13 anos, batizada. Fez uma classe regular por ano, de Amigo a Pioneiro. Aos 11 e aos 12, terminou também a avançada daquele ano. Nos outros anos, não.
+
+[corrigir pioneiro pela metade]
+título: Pioneiro pela metade
+texto: Desbravador de 14 anos, batizado. Fez uma classe regular por ano, de Amigo a Excursionista, com a avançada no mesmo ano. Só não terminou a avançada de Pioneiro.
+
+[corrigir falta o batismo]
+título: Falta o batismo
+texto: Desbravadora de 15 anos, não batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano.
+
+[corrigir inicio e fim]
+título: Início e fim
+texto: Desbravador de 15 anos, batizado. Fez Amigo com a avançada aos 10 e Companheiro, sem a avançada, aos 11. Só voltou a concluir uma classe aos 15: Guia, com a avançada.
+
+[corrigir um sim um nao]
+título: Um sim, um não
+texto: Desbravadora de 13 anos, batizada. Aos 11 fez Companheiro com a avançada. Aos 12 não concluiu nada. Aos 13 fez Pioneiro, também com a avançada. Não tem outras classes.
+
+[corrigir faltou uma avancada]
+título: Faltou uma avançada
+texto: Jovem de 16 anos, batizada, que veste a camisa branca pela primeira vez. Dos 10 aos 15, fez uma classe regular por ano, com a avançada no mesmo ano. Só a avançada de Guia ficou sem terminar.
+
+[corrigir promocao imaginaria]
+título: Promoção imaginária
+texto: Jovem de 17 anos, batizado, que usa a camisa branca há 1 ano. Ainda não concluiu nenhuma classe.
+
+[corrigir buraco na divisa]
+título: Buraco na divisa
+texto: Jovem de 18 anos, batizada, que usa a camisa branca há 2 anos. Tem as regulares de Amigo a Pesquisador. Das avançadas, falta Companheiro de Excursionismo.
+
+[corrigir quase lider]
+título: Quase Líder
+texto: Jovem de 19 anos, batizado, que usa a camisa branca há 3 anos. Dos 10 aos 15, fez uma classe por ano, sempre com a avançada. Está terminando os requisitos de Líder, mas ainda não foi investido.
+
+[corrigir gaveta misturada]
+título: Gaveta misturada
+texto: Jovem de 20 anos, não batizada, que usa a camisa branca há 4 anos. Dos 10 aos 12, fez Amigo, Companheiro e Pesquisador, uma por ano, sempre com a avançada. Não tem outras classes.
+
+[corrigir cinco e cinco]
+título: Cinco e cinco
+texto: Batizado, de 21 anos, usa a camisa branca há 5 anos seguidos. Tem as regulares de Amigo a Excursionista e nenhuma avançada. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir contou com o sim]
+título: Contou com o sim
+texto: Batizada, de 22 anos, usa a camisa branca há 5 anos seguidos. Tem Amigo e Companheiro, e só a avançada de Amigo. A avaliação do serviço pela igreja foi negativa.
+
+[corrigir lider de uma avancada]
+título: Líder de uma avançada
+texto: Líder investida de 19 anos, batizada, que usa a camisa branca há 3 anos. Tem todas as regulares. Das avançadas, só concluiu Amigo da Natureza.
+
+[corrigir calma lider]
+título: Calma, Líder
+texto: Líder investido de 20 anos, batizado, que usa a camisa branca há 2 anos. Dos 10 aos 15, fez uma classe por ano, sempre com a avançada. Ainda não é Máster.
+
+[corrigir avancadas soltas]
+título: Avançadas soltas
+texto: Líder investida de 24 anos, batizada, que usa a camisa branca há 8 anos seguidos. Tem todas as regulares. Das avançadas, só concluiu as de Companheiro e Pesquisador. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[corrigir ate a quarta]
+título: Até a quarta
+texto: Líder investido de 23 anos, batizado, que usa a camisa branca há 7 anos seguidos. Tem todas as regulares e as avançadas de Amigo da Natureza até Pioneiro de Novas Fronteiras. A igreja avaliou bem o serviço dele.
+
+[corrigir de volta ao clube]
+título: De volta ao clube
+texto: Batizada, de 26 anos, voltou ao clube e usa a camisa branca há 3 anos. Quando era desbravadora, fez Pesquisador aos 12 e Pioneiro aos 13, cada uma com a avançada no mesmo ano. Não tem outras classes.
+
+[corrigir chegou agora]
+título: Chegou agora
+texto: Desbravador de 11 anos, não batizado. Entrou no clube este ano e fez Companheiro com a avançada. Não tem outras classes.
+
+[corrigir dez anos sem classe]
+título: Dez anos sem classe
+texto: Batizado, de 30 anos, usa a camisa branca há 10 anos seguidos. Não concluiu nenhuma classe. A avaliação do serviço pela igreja foi negativa.
+
+[corrigir master de verdade]
+título: Máster de verdade
+texto: Líder Máster investida de 22 anos, batizada, que usa a camisa branca há 4 anos. Tem todas as regulares e avançadas. Fez uma classe por ano dos 10 aos 15 e recebeu a excelência na camisa caqui.
+
+[corrigir dois saltos]
+título: Dois saltos
+texto: Desbravador de 14 anos, batizado. Aos 12 fez Pesquisador e aos 14 fez Excursionista, cada uma com a avançada no mesmo ano. Aos 13, não concluiu nenhuma classe.
+
+[corrigir so a quarta avancada]
+título: Só a quarta avançada
+texto: Jovem de 18 anos, batizado, que usa a camisa branca há 2 anos. Tem as regulares de Amigo a Pioneiro. Das avançadas, só concluiu Pioneiro de Novas Fronteiras.
+
+[corrigir arrumou no escuro]
+título: Arrumou no escuro
+texto: Desbravadora de 11 anos, não batizada. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a avançada no mesmo ano. Arrumou o uniforme de madrugada, sem acender a luz.
+
+[corrigir pulou mas colocou]
+título: Pulou, mas colocou
+texto: Desbravador de 12 anos, batizado. Fez Amigo com a avançada aos 10. Ficou um ano fora do clube e fez Pesquisador com a avançada aos 12.
+
+[corrigir so a primeira]
+título: Só a primeira
+texto: Desbravadora de 13 anos, batizada. Concluiu as regulares de Amigo a Pioneiro. Das avançadas, só terminou Amigo da Natureza.
+
+[corrigir vento no varal]
+título: Vento no varal
+texto: Desbravador de 14 anos, batizado. Fez uma classe por ano, de Amigo a Excursionista, sempre com a avançada no mesmo ano. O uniforme secou no varal em dia de ventania.
+
+[corrigir metade das avancadas]
+título: Metade das avançadas
+texto: Desbravadora de 15 anos, batizada. Fez uma classe regular por ano, de Amigo a Guia. Nos três primeiros anos, terminou também a avançada. Nos três últimos, só a regular.
+
+[corrigir de dois em dois]
+título: De dois em dois
+texto: Desbravador de 15 anos, não batizado. Fez Companheiro aos 11, Pioneiro aos 13 e Guia aos 15, cada uma com a avançada. Nos outros anos, não concluiu nenhuma classe.
+
+[corrigir so trocou a camisa]
+título: Só trocou a camisa
+texto: Jovem de 16 anos, batizada, que veste a camisa branca pela primeira vez. Fez Amigo aos 10 e Companheiro aos 11, cada uma com a avançada no mesmo ano. Não tem outras classes.
+
+[corrigir terceira em falta]
+título: Terceira em falta
+texto: Jovem de 19 anos, batizado, que usa a camisa branca há 3 anos. Dos 10 aos 14, fez uma classe regular por ano. Terminou as avançadas de Amigo, Companheiro e Pioneiro, cada uma no mesmo ano da regular.
+
+[corrigir guia e mais nada]
+título: Guia e mais nada
+texto: Batizada, de 21 anos, usa a camisa branca há 5 anos seguidos. Concluiu Guia com a avançada, e nenhuma outra classe. A igreja avaliou o serviço dela, e o resultado foi positivo.
+
+[corrigir por uma avancada]
+título: Por uma avançada
+texto: Líder investido de 20 anos, batizado, que usa a camisa branca há 4 anos. Tem todas as regulares. Das avançadas, só falta Guia de Exploração. Não recebeu excelência na camisa caqui.
+
+[corrigir tudo fora do lugar]
+título: Tudo fora do lugar
+texto: Líder investida de 23 anos, batizada, que usa a camisa branca há 7 anos seguidos. Tem todas as regulares e avançadas. A igreja avaliou bem o serviço dela. As peças são as certas, mas os lugares não.
+
+[corrigir master em cima da hora]
+título: Máster em cima da hora
+texto: Líder Máster investido de 24 anos, batizado, que usa a camisa branca há 8 anos seguidos. Tem todas as regulares e avançadas. A igreja avaliou bem o serviço dele.
+
+[corrigir um nivel abaixo]
+título: Um nível abaixo
+texto: Líder Máster Avançado investida de 29 anos, batizada, que usa a camisa branca há 13 anos seguidos. Tem todas as regulares e avançadas. A igreja avaliou o serviço dela, e o resultado foi positivo.
+
+[corrigir nada disso ainda]
+título: Nada disso ainda
+texto: Jovem de 18 anos, não batizado, que usa a camisa branca há 2 anos. Ainda não concluiu nenhuma classe.
+
+[corrigir onze anos de servico]
+título: Onze anos de serviço
+texto: Batizado, de 27 anos, usa a camisa branca há 11 anos seguidos. Tem as regulares de Amigo a Pesquisador e as avançadas de Amigo e Companheiro. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir uniforme guardado]
+título: Uniforme guardado
+texto: Jovem de 20 anos, batizada, que usa a camisa branca há 1 ano. Dos 10 aos 13, fez uma classe por ano, de Amigo a Pioneiro, sempre com a avançada. Depois ficou anos longe do clube.
+
+[corrigir mala molhada]
+título: Mala molhada
+texto: Desbravador de 13 anos, batizado. Fez uma classe regular por ano, de Amigo a Pioneiro, com a avançada no mesmo ano. Só a avançada de Pioneiro ainda não terminou. Choveu no acampamento, e o uniforme teve que ser remontado.
+
+[corrigir seis anos seis erros]
+título: Seis anos, seis erros
+texto: Desbravadora de 15 anos, batizada. Fez as seis classes, uma por ano, sempre com a avançada no mesmo ano.
+
+[corrigir aos 12 fora do clube]
+título: Aos 12, fora do clube
+texto: Desbravador de 14 anos, batizado. Fez Amigo aos 10 e Companheiro aos 11. Aos 12 ficou fora do clube. Voltou e fez Pioneiro aos 13 e Excursionista aos 14. Terminou cada avançada no mesmo ano da regular.
+
+[corrigir montou com sobras]
+título: Montou com sobras
+texto: Jovem de 17 anos, não batizada, que usa a camisa branca há 1 ano. Tem as regulares de Amigo a Pesquisador. Das avançadas, só concluiu Companheiro de Excursionismo.
+
+[corrigir sem investidura]
+título: Sem investidura
+texto: Batizado, de 22 anos, usa a camisa branca há 6 anos seguidos. Tem todas as regulares e avançadas, mas ainda não é Líder investido. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[corrigir lider na correria]
+título: Líder na correria
+texto: Líder investida de 19 anos, batizada, que usa a camisa branca há 3 anos. Dos 10 aos 15, fez uma classe regular por ano. Terminou no mesmo ano as avançadas de Amigo, Companheiro, Pesquisador e Guia. As outras duas, nunca.
+
+[corrigir nenhuma avancada]
+título: Nenhuma avançada
+texto: Líder investido de 25 anos, batizado, que usa a camisa branca há 8 anos seguidos. Tem todas as regulares e nenhuma avançada. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir master sem exagero]
+título: Máster, sem exagero
+texto: Líder Máster investida de 26 anos, batizada, que usa a camisa branca há 10 anos seguidos. Tem todas as regulares e avançadas. Não recebeu excelência na camisa caqui, e a avaliação do serviço pela igreja foi negativa.
+
+[corrigir quinze anos servindo]
+título: Quinze anos servindo
+texto: Líder Máster Avançado investido de 31 anos, batizado, que usa a camisa branca há 15 anos seguidos. Tem todas as regulares e avançadas. A igreja avaliou o serviço dele, e o resultado foi positivo.
+
+[corrigir a ultima inspecao]
+título: A última inspeção
+texto: Líder Máster Avançado investida de 28 anos, batizada, que usa a camisa branca há 12 anos seguidos. Tem todas as regulares e avançadas. A igreja avaliou o serviço dela, e o resultado foi positivo.

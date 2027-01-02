@@ -9,8 +9,8 @@ const textos = lerTarefas(readFileSync(new URL('../conteudo/tarefas.txt', import
 const resolver = (t) => { const p = vazio(); for (const [l, ids] of Object.entries(t.certo)) ids.forEach((id) => assert.ok(colocar(p, id, l))); return p; };
 const perto = (a, b, m) => assert.ok(Math.abs(a - b) <= 1.6, `${m}: ${a} e ${b}`);
 
-test('29 tarefas, 24 desafios e 12 correções, em ordem, todos com texto e artes', () => {
-  assert.equal(TAREFAS.filter((t) => t.grupo === 'Tarefa').length, 29); assert.equal(TAREFAS.filter((t) => t.grupo === 'Desafio').length, 24); assert.equal(TAREFAS.filter((t) => t.grupo === 'Correção').length, 12);
+test('29 tarefas, 24 desafios e 106 correções, em ordem, todos com texto e artes', () => {
+  assert.equal(TAREFAS.filter((t) => t.grupo === 'Tarefa').length, 29); assert.equal(TAREFAS.filter((t) => t.grupo === 'Desafio').length, 24); assert.equal(TAREFAS.filter((t) => t.grupo === 'Correção').length, 106);
   TAREFAS.forEach((t, i) => { if (i && t.grupo === TAREFAS[i - 1].grupo) assert.ok(t.erros ? t.erros >= TAREFAS[i - 1].erros : t.itens >= TAREFAS[i - 1].itens); assert.ok(textos[t.id]?.titulo && textos[t.id]?.texto, t.id); });
   assert.deepEqual(Object.keys(textos).sort(), TAREFAS.map((t) => t.id).sort());
   for (const it of Object.values(ITENS)) assert.ok(existsSync(new URL('../' + it.img, import.meta.url)), it.img);

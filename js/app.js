@@ -12,7 +12,7 @@ let salvo = { estrelas: {}, pontos: {}, tutorial: false, partida: null, mod: 0, 
 try { salvo = { ...salvo, ...JSON.parse(localStorage.getItem(CHAVE)) }; } catch { /* primeira vez */ }
 const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(salvo)); } catch { /* sem espaço */ } };
 const avancou = (ms) => { salvo.mod = Date.now(); guardar(); Nuvem.agendar(ms); }; // mudou o progresso, não só um ajuste
-const liberada = (i) => TAREFAS[i].n === 1 || !!salvo.estrelas[TAREFAS[i - 1].id];
+const liberada = (i) => TAREFAS[i].n === 1 || !!salvo.estrelas[TAREFAS[i].id] || !!salvo.estrelas[TAREFAS[i - 1].id];
 
 // ---------- movimento: tudo entra e sai deslizando, com um pan amortecido
 const AMORTECE = 'cubic-bezier(.16,1,.3,1)', calmo = matchMedia('(prefers-reduced-motion:reduce)');
@@ -240,13 +240,14 @@ function tela(nome) {
   entrar('#' + nome, antes === 'jogo' ? '0 -100%' : nome === 'inicio' ? '-100% 0' : '100% 0', 0, 800, false);
   if (antes !== 'jogo') sair('#' + antes, antes === 'inicio' ? '-100% 0' : '100% 0', 800);
   const partes = nome === 'lista' ? $('#grade').children : nome === 'ajustes' ? document.querySelectorAll('.blocos section') : [];
-  [...partes].slice(0, 30).forEach((e, i) => entrar(e, '0 70px', 120 + i * 28));
+  [...partes].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).forEach((e, i) => entrar(e, '0 70px', 120 + i * 28));
 }
 function entrarEmJogo(antes) {
   if (antes !== 'jogo') { if (antes) sair('#' + antes, '0 -100%', 800); entrar('#lado-e', '-150% 0', 250); entrar('#lado-d', '150% 0', 250); }
   for (const p of ['#bandeja', '#feltro', '#pano', '#itens']) entrar(p, '0 520px', 60, 1100, false);
 }
 function vestir(branca) { corpo.classList.toggle('branco', branca); const f = `img/pecas/camisa-${branca ? 'branca' : 'caqui'}.webp`; if ($('#fundo').getAttribute('src') !== f) { $('#fundo').src = f; entrar('#fundo', '0 60px', 0, 900); } }
+let ultima = null;
 function listar() {
   let soma = 0;
   const secao = (h, p) => el('li', { className: 'secao' }, el('h3', { textContent: h }), el('p', { textContent: p }));
@@ -254,12 +255,15 @@ function listar() {
     const n = salvo.estrelas[t.id] || 0, x = texto(t), aberta = liberada(i); soma += n;
     const li = el('li', {}, el('button', { className: t.branca ? 'branca' : '', disabled: !aberta, onclick: () => jogar(t) },
       el('b', { textContent: `${t.n}. ${x.titulo}` }), el('small', { textContent: aberta ? `Camisa ${t.branca ? 'branca' : 'caqui'}, ${t.erros ? `${t.erros} erros` : `${t.itens} itens`}` : 'Conclua a anterior' }), aberta ? estrelas(n) : ''));
-    return t.n > 1 ? [li] : [secao(GRUPOS[t.grupo].titulo, GRUPOS[t.grupo].nota), li];
+    const nivel = t.erros && t.erros !== TAREFAS[i - 1].erros ? [el('li', { className: 'secao nivel' }, el('h4', { textContent: `Com ${t.erros} erros` }))] : [];
+    return t.n > 1 ? [...nivel, li] : [secao(GRUPOS[t.grupo].titulo, GRUPOS[t.grupo].nota), ...nivel, li];
   }));
+  // volta à última tarefa aberta, sem precisar rolar a lista toda
+  const i = TAREFAS.findIndex((t) => t.id === ultima); if (i >= 0) { const g = $('#grade'), b = g.querySelectorAll('button')[i].getBoundingClientRect(), r = g.getBoundingClientRect(); g.scrollTop += b.top - r.top - (r.height - b.height) / 2; }
   $('#total').textContent = `${soma} de ${TAREFAS.length * 3} estrelas`;
 }
 function jogar(tarefa, doZero) {
-  arrasto = null; marcado = null; fechar();
+  arrasto = null; marcado = null; fechar(); ultima = tarefa.id;
   jogo = { tarefa, postos: vazio(), onde: {}, errados: new Set(), lenco: null, tempo: 0, falhas: 0, fim: false, tutorial: tarefa === TUTORIAL, comecou: false };
   if (tarefa.inicio) Object.assign(jogo, { postos: reabrir(tarefa.inicio.postos), lenco: tarefa.inicio.lenco });
   const p = salvo.partida;
